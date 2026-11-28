@@ -1,71 +1,1062 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>welcome</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
-    <link rel="stylesheet" href="style/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GAO Haihan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="GAO Haihan — Technical Artist — Real-time 3D · Procedural Tools · AI Agent Loop Engineering">
+<style>@font-face{font-family:"Instrument Sans";src:url(fonts/InstrumentSans-Regular.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Instrument Sans";src:url(fonts/InstrumentSans-Bold.ttf) format("truetype");font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:"Instrument Sans";src:url(fonts/InstrumentSans-Italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:"IBM Plex Mono";src:url(fonts/IBMPlexMono-Regular.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"IBM Plex Mono";src:url(fonts/IBMPlexMono-Bold.ttf) format("truetype");font-weight:600;font-style:normal;font-display:swap}</style>
+<style>
+/* Layout: an image catalogue. Work is shown as full-width plates; each plate carries a telemetry band
+   quoted from the Procedural House demo (yellow labels, the spline's colour). Text sits in narrow
+   columns under the plates. Nothing else on the page is coloured. */
+:root {
+  --paper: #ffffff;
+  --ink: #000000;
+  --ink-2: #5d6166;
+  --rule: #e1e2e3;
+  --well: #f3f4f4;
+  --band: rgba(14, 15, 17, .76);
+  --band-ink: #eeeeea;
+  --path: #f9d85a;              /* the spline colour in curve_house_demo.mp4 */
+  --focus: #1a5cff;
+  --sans: "Instrument Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --measure: 60ch;
+  --wrap: 1560px;
+}
+:root { color-scheme: light; }
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 17px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: var(--wrap); margin-inline: auto; }
+@media (min-width: 900px) { .wrap { padding-inline: 2.5vw; } }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+h1, h2, h3, h4 { margin: 0; font-weight: 700; text-wrap: balance; }
+p { margin: 0; }
+body [lang="fr"] { display: none; }   /* body-scoped: <html lang="fr"> must never match */
+:root[data-lang="fr"] [lang="fr"] { display: revert; }
+:root[data-lang="fr"] [lang="en"] { display: none; }
+
+/* ---------- header ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.top .wrap { display: flex; align-items: center; gap: 28px; min-height: 60px; flex-wrap: wrap; padding-block: 10px; }
+.top .who { font-weight: 700; text-decoration: none; font-size: 17px; margin-right: auto; }
+.top nav { display: flex; gap: 22px; font-size: 15px; flex-wrap: wrap; }
+.top nav a { text-decoration: none; color: var(--ink-2); }
+.top nav a:hover, .top nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
+.lang { display: flex; gap: 2px; font: 600 12px/1 var(--mono); }
+.lang button { font: inherit; background: none; border: 1px solid transparent; color: var(--ink-2); padding: 6px 7px; cursor: pointer; border-radius: 2px; }
+.lang button[aria-pressed="true"] { color: var(--ink); border-color: var(--rule); }
+
+/* ---------- hero ---------- */
+.hero { padding-block: clamp(40px, 7vw, 96px) clamp(28px, 4vw, 48px); display: grid; gap: 22px; }
+.name { font-size: clamp(54px, 10.5vw, 168px); line-height: .86; letter-spacing: -.045em; font-weight: 700; margin-left: -.04em; }
+.headline { font-size: clamp(21px, 2.3vw, 32px); line-height: 1.2; font-weight: 400; letter-spacing: -.01em; max-width: 42ch; }
+.nb { white-space: nowrap; }
+.headline { text-wrap: balance; }
+[id] { scroll-margin-top: 84px; }
+@media (max-width: 720px) { .top { position: static; } [id] { scroll-margin-top: 16px; } }
+.thesis { font-size: clamp(18px, 1.5vw, 21px); color: var(--ink); max-width: 54ch; }
+.thesis b { font-weight: 700; }
+.avail { font-size: 15px; max-width: 70ch; padding-top: 6px; }
+.actions { display: flex; gap: 12px 20px; align-items: center; flex-wrap: wrap; padding-top: 6px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; font: 600 15px/1 var(--sans);
+  padding: 13px 18px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+  text-decoration: none; cursor: pointer; border-radius: 2px;
+}
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn:hover { text-decoration: none; opacity: .86; }
+.mail { display: inline-flex; gap: 10px; align-items: baseline; font: 400 15px/1.3 var(--mono); }
+.mail .addr { user-select: all; }
+.mail button { font: 600 12px/1 var(--sans); background: none; border: 0; padding: 4px 0; color: var(--ink-2); cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+
+/* ---------- plates ---------- */
+.plate { position: relative; display: block; overflow: hidden; background: #0e0f11; text-decoration: none; color: inherit; }
+.plate img, .plate video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.plate.tall img { aspect-ratio: 16 / 8; }
+a.plate img { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+a.plate:hover img { transform: scale(1.012); }
+.band {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: flex; flex-wrap: wrap; gap: 6px 30px; align-items: baseline;
+  padding: 11px 16px 12px; background: var(--band); color: var(--band-ink);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  font: 400 12.5px/1.4 var(--mono); letter-spacing: .01em;
+}
+.band span { white-space: nowrap; }
+.band b { color: var(--path); font-weight: 600; letter-spacing: .06em; margin-right: .7em; }
+@media (max-width: 720px) {
+  .band { position: static; white-space: normal; }
+  .band span { white-space: normal; }
+}
+
+/* ---------- sections ---------- */
+section { padding-block: clamp(48px, 7vw, 104px); }
+.sec-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; border-top: 1px solid var(--ink); padding-top: 18px; margin-bottom: clamp(28px, 4vw, 56px); }
+.sec-head h2 { grid-column: 1 / span 5; font-size: clamp(26px, 2.6vw, 38px); letter-spacing: -.02em; line-height: 1.1; }
+.sec-head p { grid-column: 7 / span 6; color: var(--ink-2); max-width: var(--measure); }
+@media (max-width: 860px) { .sec-head h2, .sec-head p { grid-column: 1 / -1; } }
+
+.works { display: grid; gap: clamp(56px, 8vw, 120px); }
+.work-text { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px 24px; padding-top: 22px; }
+.work-text h3 { grid-column: 1 / span 4; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.05; letter-spacing: -.02em; }
+.work-text .body { grid-column: 5 / span 6; display: grid; gap: 12px; min-width: 0; }
+.work-text .go { grid-column: 11 / span 2; justify-self: end; align-self: start; font-weight: 600; font-size: 15px; }
+.first { font-size: 14px; color: var(--ink-2); }
+.claim { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.45; max-width: var(--measure); }
+.meta { font-size: 14px; color: var(--ink-2); }
+@media (max-width: 860px) {
+  .work-text h3, .work-text .body, .work-text .go { grid-column: 1 / -1; justify-self: start; }
+}
+
+/* diagrams. On the page (.diagram) they use the page tokens; as a plate (.plate.diagram) they are dark
+   like every other plate, because a plate sits in a row of rendered images. */
+.diagram { color: var(--ink); --d-fill: var(--paper); --d-line: var(--ink); --d-t: var(--ink); --d-s: var(--ink-2); --d-me: var(--ink); --d-me-t: var(--paper); }
+.plate.diagram { background: #0e0f11; --d-fill: #17191c; --d-line: #c9ccd0; --d-t: #eeeeea; --d-s: #9ea2a7; --d-me: #eeeeea; --d-me-t: #0e0f11; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.diagram .d-box { fill: var(--d-fill); stroke: var(--d-line); stroke-width: 1.2; }
+.diagram .d-me { fill: var(--d-me); }
+.diagram .d-l { stroke: var(--d-line); stroke-width: 1.2; fill: none; }
+.diagram .d-path { stroke: #e0b400; stroke-width: 2.4; fill: none; }
+.plate.diagram .d-path { stroke: var(--path); }
+.diagram .d-pt { fill: var(--d-fill); stroke: #e0b400; stroke-width: 2.4; }
+.plate.diagram .d-pt { stroke: var(--path); }
+.diagram text { fill: var(--d-t); font: 600 15px var(--sans); }
+.diagram text.d-s { fill: var(--d-s); font: 400 12.5px var(--mono); }
+.diagram text.d-me-t { fill: var(--d-me-t); }
+.plate.diagram text { font-size: 24px; }
+.plate.diagram text.d-s { font-size: 17px; }
+.more .plate.diagram text { font-size: 34px; }
+.more .plate.diagram text.d-s { font-size: 24px; }
+.plate.diagram .band { position: static; }
+.plate.diagram .frame { aspect-ratio: 16 / 9; display: grid; place-items: center; padding: 3% 4%; }
+.scroll-x { overflow-x: auto; }
+.scroll-x svg { min-width: 760px; }
+.plate.diagram .scroll-x svg, .plate.diagram svg { min-width: 0; }
+
+/* ---------- loop engineering ---------- */
+.diagram .d-arrow { fill: #e0b400; }
+.diagram text.d-k { fill: var(--d-t); font: 600 12.5px var(--mono); letter-spacing: .08em; }
+.diagram.loop text { font-size: 21px; }
+.diagram.loop text.d-s { font-size: 15px; }
+.diagram.loop text.d-k { font-size: 14px; }
+.rules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; margin-top: clamp(28px, 3vw, 40px); counter-reset: rule; }
+.rules h3 { grid-column: 1 / -1; font: 600 12.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 14px; }
+.rules p { border-top: 2px solid #e0b400; padding-top: 12px; font-size: 17px; line-height: 1.4; }
+@media (max-width: 860px) { .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; } }
+.evidence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; margin-top: clamp(32px, 4vw, 56px); }
+.evidence .pledge { margin: 0; font-size: 17px; color: var(--ink); align-self: start; }
+.evidence article { border-top: 1px solid var(--rule); padding-top: 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.evidence h3 { font-size: 18px; }
+.evidence p { font-size: 15px; color: var(--ink-2); }
+@media (max-width: 1000px) { .evidence { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .evidence, .rules { grid-template-columns: 1fr; } }
+.pledge { margin-top: clamp(32px, 4vw, 48px); font-size: clamp(18px, 1.45vw, 21px); max-width: 52ch; }
+
+/* ---------- more work ---------- */
+.more { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(40px, 5vw, 72px) 24px; }
+.more > article { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.more .wide { grid-column: 1 / -1; }
+.more .half { grid-column: span 6; }
+.more h3 { font-size: 24px; letter-spacing: -.015em; padding-top: 6px; }
+.more .claim { font-size: 17px; }
+@media (max-width: 1100px) { .more .half { grid-column: 1 / -1; } }
+/* a wide entry: media on the left (7 cols), its text in ONE column on the right (5 cols) */
+.more .wide .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px 24px; align-items: start; }
+.more .wide .split > .media { grid-column: 1 / span 7; min-width: 0; }
+.more .wide .split > .body { grid-column: 9 / span 4; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.more .wide .split > .body h3 { padding-top: 0; }
+@media (max-width: 1100px) { .more .wide .split > .media { grid-column: 1 / span 7; } .more .wide .split > .body { grid-column: 8 / span 5; } }
+@media (max-width: 860px) { .more .wide .split > .media, .more .wide .split > .body { grid-column: 1 / -1; } }
+.pair { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+.pair .plate:last-child video { height: 100%; aspect-ratio: auto; object-fit: cover; }
+@media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }
+.more .plate.diagram.aies text { font-size: 27px; }
+.more .plate.diagram.aies text.d-s { font-size: 19px; }
+.links { display: flex; gap: 8px 20px; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
+
+details.credits { font-size: 14px; border-top: 1px solid var(--rule); padding-top: 10px; }
+details.credits summary { cursor: pointer; color: var(--ink-2); font-weight: 600; }
+details.credits[open] summary { margin-bottom: 8px; }
+
+/* ---------- earlier ---------- */
+.earlier { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.earlier a { text-decoration: none; display: grid; gap: 10px; align-content: start; }
+.earlier img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; background: #0e0f11; }
+.earlier h3 { font-size: 16px; }
+.earlier p { font-size: 13.5px; color: var(--ink-2); }
+.earlier a:hover h3 { text-decoration: underline; }
+@media (max-width: 860px) { .earlier { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- about ---------- */
+.about { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+.about dl { grid-column: 1 / span 7; margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 12px 32px; }
+.about dt { color: var(--ink-2); font-size: 14px; padding-top: 2px; }
+.about dd { margin: 0; min-width: 0; }
+.about .contact { grid-column: 9 / span 4; display: grid; gap: 10px; align-content: start; font: 400 15px/1.4 var(--mono); }
+@media (max-width: 860px) { .about dl, .about .contact { grid-column: 1 / -1; } .about dl { grid-template-columns: 1fr; gap: 2px 0; } .about dd { margin-bottom: 12px; } }
+
+footer { border-top: 1px solid var(--rule); padding-block: 28px 48px; font-size: 13.5px; color: var(--ink-2); }
+footer .wrap { display: flex; gap: 12px 32px; flex-wrap: wrap; justify-content: space-between; }
+
+/* ---------- case pages ---------- */
+.case-top { padding-block: clamp(28px, 4vw, 56px) 24px; display: grid; gap: 18px; }
+.back { font-size: 14px; font-weight: 600; text-decoration: none; color: var(--ink-2); }
+.back:hover { color: var(--ink); text-decoration: underline; }
+.case-title { font-size: clamp(44px, 7vw, 112px); line-height: .92; letter-spacing: -.04em; }
+.case-claim { font-size: clamp(20px, 1.8vw, 26px); line-height: 1.38; max-width: 44ch; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 24px; margin: 8px 0 0; padding-top: 18px; border-top: 1px solid var(--rule); }
+.facts div { min-width: 0; }
+.facts dt { font-size: 13px; color: var(--ink-2); margin-bottom: 4px; }
+.facts dd { margin: 0; font-size: 15px; }
+@media (max-width: 860px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .facts { grid-template-columns: 1fr; } }
+
+.film { margin-top: 28px; }
+.film video { width: 100%; aspect-ratio: 16 / 9; background: #0e0f11; }
+.cap { font-size: 13.5px; color: var(--ink-2); margin-top: 10px; max-width: 80ch; }
+.live { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 18px; }
+.live p { font-size: 14px; color: var(--ink-2); max-width: 60ch; }
+
+.block { padding-block: clamp(48px, 6vw, 88px) 0; }
+.block > h2 { font-size: clamp(26px, 2.6vw, 38px); letter-spacing: -.02em; line-height: 1.1; border-top: 1px solid var(--ink); padding-top: 18px; margin-bottom: clamp(24px, 3vw, 40px); }
+.twin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
+.twin article { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.twin h3 { font-size: 22px; }
+.twin ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: 16px; }
+@media (max-width: 860px) { .twin { grid-template-columns: 1fr; } }
+
+.how { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; }
+.how figure { margin: 0; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.how img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; background: #0e0f11; }
+.how .fig { font: 600 30px/1 var(--mono); letter-spacing: -.02em; padding-top: 6px; }
+.how h3 { font-size: 17px; }
+.how figcaption p { font-size: 15px; color: var(--ink-2); }
+@media (max-width: 1000px) { .how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .how { grid-template-columns: 1fr; } }
+
+.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.figures div { border-top: 1px solid var(--rule); padding-top: 12px; }
+.figures .fig { font: 600 clamp(30px, 3.4vw, 48px)/1 var(--mono); letter-spacing: -.03em; }
+.figures p { font-size: 14px; color: var(--ink-2); margin-top: 8px; }
+@media (max-width: 640px) { .figures { grid-template-columns: 1fr; } }
+
+.gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.gallery figure { margin: 0; min-width: 0; }
+.gallery .g2 { grid-column: span 2; } .gallery .g3 { grid-column: span 3; } .gallery .g6 { grid-column: 1 / -1; }
+.gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0e0f11; }
+.gallery figcaption { font-size: 13px; color: var(--ink-2); margin-top: 6px; }
+@media (max-width: 720px) { .gallery .g2, .gallery .g3 { grid-column: 1 / -1; } }
+/* same-camera series: the frames must sit side by side to be compared */
+.series { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 10px; }
+.series figure { margin: 0; min-width: 0; }
+.series img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0e0f11; }
+.series.face img { aspect-ratio: 4 / 5; object-position: 32% 30%; }
+.series figcaption { font: 400 12.5px/1.3 var(--mono); color: var(--ink-2); margin-top: 6px; }
+@media (max-width: 720px) { .series { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.legend { display: inline-flex; align-items: center; gap: 8px; font: 400 12.5px/1 var(--mono); color: var(--ink-2); }
+.legend i { display: inline-block; width: 120px; height: 8px; background: linear-gradient(90deg, #0e0f11 0%, #5d6166 45%, #f9d85a 75%, #fff 100%); outline: 1px solid var(--rule); }
+
+.credit-block { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 14px 36px; margin: 0; font-size: 15.5px; max-width: 980px; }
+.credit-block dt { font-weight: 700; }
+.credit-block dd { margin: 0; color: var(--ink); }
+@media (max-width: 640px) { .credit-block { grid-template-columns: 1fr; gap: 2px; } .credit-block dd { margin-bottom: 12px; } }
+
+.next { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-top: 1px solid var(--rule); margin-top: clamp(56px, 7vw, 96px); padding-block: 22px 8px; font-weight: 600; }
+
+/* ---------- reel dialog ---------- */
+dialog.reel { border: 0; padding: 0; background: #000; width: min(1280px, 94vw); max-width: 94vw; }
+dialog.reel::backdrop { background: rgba(0, 0, 0, .82); }
+dialog.reel video { width: 100%; aspect-ratio: 16 / 9; }
+dialog.reel .bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; color: #eee; font: 400 13px var(--mono); gap: 16px; flex-wrap: wrap; }
+dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; border: 1px solid #555; padding: 6px 10px; cursor: pointer; }
+
+.view[hidden] { display: none !important; }
+/* diagrams turn into a plain list on phones, where SVG text would be unreadably small */
+.d-list { display: none; margin: 0; padding: 18px 20px 18px 2.2em; font-size: 15px; line-height: 1.5; }
+.plate.diagram .d-list { color: #eeeeea; }
+.d-list li + li { margin-top: 6px; }
+.d-list span { color: var(--ink-2); }
+.plate.diagram .d-list span { color: #9ea2a7; }
+@media (max-width: 720px) { .diagram.has-list svg, .diagram.has-list .scroll-x, .plate.diagram.has-list .frame { display: none; } .diagram.has-list .d-list { display: block; } }
+.splines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.splines figure { margin: 0; min-width: 0; }
+.splines img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.splines figcaption { font: 400 12.5px/1.3 var(--mono); color: var(--ink-2); margin-top: 5px; }
+@media (max-width: 720px) { .splines { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { a.plate img { transition: none; } }
+</style>
+
 </head>
 <body>
-    <header>
-    <nav class="navbar fixed-top">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="index.html">
-                <img src="image/profile.jpg" alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
-                Leo's Website
-            </a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
-            <div class="offcanvas-header">
-              <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+<header class="top">
+  <div class="wrap">
+    <a class="who" href="#top">GAO Haihan</a>
+    <nav aria-label="Sections">
+      <a href="#work"><span lang="en">Work</span><span lang="fr">Projets</span></a>
+      <a href="#method">Loop engineering</a>
+      <a href="#about"><span lang="en">About</span><span lang="fr">Profil</span></a>
+      <a href="cv/GAO_Haihan_CV_EN.pdf" target="_blank" rel="noopener" data-cv>CV</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-en" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" id="lang-fr" data-set-lang="fr" aria-pressed="false">FR</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================================================================ HOME -->
+<main class="view" data-view="home" id="top">
+  <div class="wrap">
+    <div class="hero">
+      <h1 class="name">GAO Haihan</h1>
+      <p class="headline"><span lang="en"><span class="nb">Technical Artist —</span> <span class="nb">Real-time 3D ·</span> <span class="nb">Procedural Tools ·</span> <span class="nb">AI Agent Loop Engineering</span></span><span lang="fr"><span class="nb">Technical Artist —</span> <span class="nb">3D temps réel ·</span> <span class="nb">outils procéduraux ·</span> <span class="nb">AI agent loop engineering</span></span></p>
+      <p class="thesis"><span lang="en"><b>Systems that make images.</b> AI-native, not AI-assisted: I engineer the loop — brief, build, measure, accept — and AI agents run it end to end.</span><span lang="fr"><b>Des systèmes qui fabriquent des images.</b> Natif IA, pas assisté par IA : je conçois la boucle — brief, construction, mesure, validation — et des agents IA l'exécutent de bout en bout.</span></p>
+      <p class="avail"><span lang="en">5–6 month internship from February 2027 · Mon–Wed in company · Île-de-France or remote</span><span lang="fr">Stage de 5 à 6 mois à partir de février 2027 · lundi–mercredi en entreprise · Île-de-France ou télétravail</span></p>
+      <div class="actions">
+        <button class="btn" type="button" id="open-reel"><span lang="en">Watch the reel</span><span lang="fr">Voir la bande démo</span></button>
+        <a class="btn ghost" href="cv/GAO_Haihan_CV_EN.pdf" target="_blank" rel="noopener" data-cv><span lang="en">CV (PDF)</span><span lang="fr">CV (PDF)</span></a>
+        <span class="mail"><a class="addr" href="mailto:gao_haihan_leo@outlook.com">gao_haihan_leo@outlook.com</a><button type="button" id="copy-mail"><span lang="en">Copy</span><span lang="fr">Copier</span></button></span>
+      </div>
+    </div>
+
+    <div class="plate" aria-label="Reel excerpt">
+      <video id="hero-loop" src="media/hero-loop.mp4" poster="media/hero-loop.jpg" muted loop playsinline preload="metadata"></video>
+      <div class="band" aria-hidden="true">
+        <span><b>NOW</b>Destroyer (fan art), then Procedural House</span>
+        <span><b>FULL REEL</b>2026 work only</span>
+      </div>
+    </div>
+
+    <!-- ---------------------------------------------------------- selected work -->
+    <section id="work" aria-labelledby="work-h">
+      <div class="sec-head">
+        <h2 id="work-h"><span lang="en">Work</span><span lang="fr">Projets</span></h2>
+        <p><span lang="en">Each of these is a system that produces the image. A project page holds the film, the numbers and the credits.</span><span lang="fr">Chacun de ces projets est un système qui produit l'image. Chaque page de projet présente le film, les chiffres et les crédits.</span></p>
+      </div>
+
+      <div class="works">
+        <article>
+          <a class="plate" href="#destroyer" aria-label="Destroyer (fan art), open the project">
+            <img src="media/d-step.jpg" srcset="media/d-step-1280.jpg 1280w, media/d-step.jpg 2560w" sizes="(min-width: 1600px) 1560px, 96vw" alt="The armour strides toward a low camera across a tiled courtyard, an ornamented wall and a violet dusk sky behind it." loading="eager">
+            <div class="band">
+              <span><b>FILM</b>34 s, 48 samples per pixel</span>
+              <span><b>LIVE</b>~250 KiB, plays in the browser</span>
+              <span><b>ASSETS</b>none</span>
             </div>
-            <div class="offcanvas-body">
-              <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
-                <li class="nav-item">
-                  <a class="nav-link active" aria-current="page" href="index.html">Home</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="propos.html">About</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="creation.html">Creation</a>
-                </li>
-              </ul>
+          </a>
+          <div class="work-text">
+            <h3>Destroyer (fan art)</h3>
+            <div class="body">
+              <p class="first"><span lang="en">Fan art of the Destroyer armour from Marvel's film Thor (2011). Non-commercial.</span><span lang="fr">Fan art de l'armure du Destroyer dans le film Thor de Marvel (2011). Non commercial.</span></p>
+              <p class="claim"><span lang="en">A 34-second film in which every pixel is ray-marched in a WebGL2 fragment shader and every sound is synthesised in WebAudio. No models, no textures, no audio samples. Before it, a Houdini-built armour destroyed in Unreal.</span><span lang="fr">Un film de 34 secondes dont chaque pixel est calculé par ray marching dans un fragment shader WebGL2, et chaque son synthétisé en WebAudio. Aucun modèle, aucune texture, aucun échantillon audio. Avant cela, une armure construite sous Houdini et détruite dans Unreal.</span></p>
+              <p class="meta">WebGL2, Houdini 22, Unreal Engine 5.8 · <span lang="en">September 2026 · solo</span><span lang="fr">septembre 2026 · en solo</span></p>
+            </div>
+            <a class="go" href="#destroyer"><span lang="en">Open project</span><span lang="fr">Voir le projet</span></a>
+          </div>
+        </article>
+
+        <article>
+          <a class="plate" href="#house" aria-label="Procedural House, open the project">
+            <img src="media/h-crescent.jpg" srcset="media/h-crescent-1280.jpg 1280w, media/h-crescent.jpg 2560w" sizes="(min-width: 1600px) 1560px, 96vw" alt="A long curved colonial house with dormers follows a bending street; a second house stands across the road." loading="lazy">
+            <div class="band">
+              <span><b>INPUT</b>one spline</span>
+              <span><b>REBUILD</b>whole house, median 1.7 s</span>
+              <span><b>ENGINE</b>UE 5.9 Preview</span>
+            </div>
+          </a>
+          <div class="work-text">
+            <h3>Procedural House</h3>
+            <div class="body">
+              <p class="first"><span lang="en">Course project: “Procedural Modeling in Houdini”, taught by Antonis Fort at GOBELINS, built from his starter file.</span><span lang="fr">Projet de cours : « Procedural Modeling in Houdini », enseigné par Antonis Fort aux GOBELINS, à partir de son fichier de départ.</span></p>
+              <p class="claim"><span lang="en">One spline is the only input. A PCG shape grammar inside Unreal rebuilds the whole house from it. Before that, a three-tier house generator in Houdini.</span><span lang="fr">Une seule spline en entrée. Une grammaire de formes PCG, dans Unreal, reconstruit toute la maison à partir d'elle. Avant cela, un générateur de maisons à trois niveaux sous Houdini.</span></p>
+              <p class="meta">Houdini 22, UE 5.8.4, UE 5.9 Preview · <span lang="en">November 2026 · solo</span><span lang="fr">novembre 2026 · en solo</span></p>
+            </div>
+            <a class="go" href="#house"><span lang="en">Open project</span><span lang="fr">Voir le projet</span></a>
+          </div>
+        </article>
+
+        <article>
+          <a class="plate" href="#npc" aria-label="On-device AI NPC, open the project">
+            <img src="media/n-hero.jpg" srcset="media/n-hero-1280.jpg 1280w, media/n-hero.jpg 2560w" sizes="(min-width: 1600px) 1560px, 96vw" alt="A toon-shaded MetaHuman character with short black hair and a white T-shirt, three-quarter view on a slate studio backdrop; hard-edged shadow shapes fall across the cheek and neck." loading="lazy">
+            <div class="band">
+              <span><b>RUNS</b>entirely on-device</span>
+              <span><b>EMOTION</b>decides the shading</span>
+              <span><b>ENGINE</b>UE 5.8, NVIDIA ACE</span>
+            </div>
+          </a>
+          <div class="work-text">
+            <h3>On-device AI NPC</h3>
+            <div class="body">
+              <p class="first"><span lang="en">Personal project. Prototype.</span><span lang="fr">Projet personnel. Prototype.</span></p>
+              <p class="claim"><span lang="en">A character that runs entirely on a local machine, and whose mood decides how it is drawn. Change the emotion and the shadow shapes on the face change with it.</span><span lang="fr">Un personnage qui tourne entièrement en local, et dont l'humeur décide de la façon dont il est dessiné. Quand l'émotion change, la forme des ombres sur le visage change avec elle.</span></p>
+              <p class="meta">Unreal Engine 5.8, NVIDIA ACE, MetaHuman, Substrate Toon · <span lang="en">summer 2026 · solo</span><span lang="fr">été 2026 · en solo</span></p>
+            </div>
+            <a class="go" href="#npc"><span lang="en">Open project</span><span lang="fr">Voir le projet</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- loop engineering -->
+    <section id="method" aria-labelledby="method-h">
+      <div class="sec-head">
+        <h2 id="method-h">AI agent loop engineering</h2>
+        <p><span lang="en">The loop is the work. I design it and I run it: what each agent is briefed with, which rules every build must keep, how each result is measured, and what counts as accepted. Inside it, AI agents write the networks, shaders, scripts and captures, end to end. Every 2026 project on this site was built by AI agents; the Procedural House hand-in documents the loop in full.</span><span lang="fr">La boucle, c'est le travail. Je la conçois et je la fais tourner : ce que chaque agent reçoit en brief, les règles que chaque construction doit tenir, la façon dont chaque résultat est mesuré, et ce qui compte comme validé. À l'intérieur, des agents IA écrivent les réseaux, les shaders, les scripts et les captures, de bout en bout. Chaque projet de 2026 présenté ici a été construit par des agents IA ; le rendu Procedural House documente la boucle en entier.</span></p>
+      </div>
+
+      <div class="diagram loop has-list" aria-label="The loop">
+        <div class="scroll-x">
+          <svg viewBox="0 0 1600 420" role="img" aria-label="A loop of four steps, designed and run by me: brief, build, measure, accept. Work that does not pass goes back round the loop to the brief.">
+            <path class="d-l" d="M60 54 L60 40 L1540 40 L1540 54"/>
+            <text class="d-k" x="60" y="26">THE LOOP · DESIGNED AND RUN BY ME</text>
+            <path class="d-path" d="M300 190 L1300 190"/>
+            <path class="d-path" d="M1420 245 L1420 330 Q1420 360 1390 360 L210 360 Q180 360 180 330 L180 255"/>
+            <path class="d-arrow" d="M180 245 L172 261 L188 261 Z"/>
+            <text class="d-s" x="800" y="392" text-anchor="middle">not accepted: back to the brief, next turn of the loop</text>
+            <rect class="d-box" x="60" y="80" width="300" height="165" rx="2"/>
+            <text x="86" y="126">1 · Brief</text><text class="d-s" x="86" y="160">direction, rules and key</text><text class="d-s" x="86" y="182">decisions, written down</text>
+            <rect class="d-box" x="440" y="80" width="300" height="165" rx="2"/>
+            <text x="466" y="126">2 · Build</text><text class="d-s" x="466" y="160">an orchestrating agent splits</text><text class="d-s" x="466" y="182">the work; specialist agents:</text><text class="d-s" x="466" y="204">Houdini, Unreal, capture, docs</text>
+            <rect class="d-box" x="820" y="80" width="300" height="165" rx="2"/>
+            <text x="846" y="126">3 · Measure</text><text class="d-s" x="846" y="160">measurements, visual checks,</text><text class="d-s" x="846" y="182">independent review</text>
+            <rect class="d-box" x="1200" y="80" width="340" height="165" rx="2"/>
+            <text x="1226" y="126">4 · Accept</text><text class="d-s" x="1226" y="160">judged on the rendered result:</text><text class="d-s" x="1226" y="182">it passes, or it goes round again</text>
+            <circle class="d-pt" cx="360" cy="190" r="6"/><circle class="d-pt" cx="740" cy="190" r="6"/><circle class="d-pt" cx="1120" cy="190" r="6"/>
+          </svg>
+        </div>
+        <ol class="d-list">
+          <li>Brief <span>direction, rules and key decisions, written down</span></li>
+          <li>Build <span>an orchestrating agent splits the work; specialist agents: Houdini, Unreal, capture, docs</span></li>
+          <li>Measure <span>measurements, visual checks, independent review</span></li>
+          <li>Accept <span>judged on the rendered result: it passes, or it goes back to the brief</span></li>
+        </ol>
+        <p class="cap"><span lang="en">The loop as documented in the Procedural House hand-in, page 20. I design it, write the brief and make the final call; the orchestration, the building and the measuring run on AI agents.</span><span lang="fr">La boucle telle que documentée dans le rendu Procedural House, page 20. Je la conçois, j'écris le brief et je tranche à la fin ; l'orchestration, la construction et la mesure tournent sur des agents IA.</span></p>
+      </div>
+
+      <div class="rules">
+        <h3><span lang="en">The loop's working rules · House hand-in, page 20</span><span lang="fr">Les règles de la boucle · rendu House, page 20</span></h3>
+        <p><span lang="en">Claims rest on a measurement.</span><span lang="fr">Toute affirmation repose sur une mesure.</span></p>
+        <p><span lang="en">Milestone reviews stay independent.</span><span lang="fr">Les revues d'étape restent indépendantes.</span></p>
+        <p><span lang="en">Every step can be recovered from the record.</span><span lang="fr">Chaque étape peut être reprise depuis le journal.</span></p>
+        <p><span lang="en">Nothing owned elsewhere is overwritten.</span><span lang="fr">Rien de ce qui appartient à un autre n'est écrasé.</span></p>
+      </div>
+
+      <div class="evidence">
+        <article>
+          <h3>Procedural House</h3>
+          <p><span lang="en">The hand-in documents its own loop: one orchestrating agent coordinating four sub-agents, 691 captured states with 0 warnings, and 28 Houdini interface captures with the HIP file left byte-identical.</span><span lang="fr">Le rendu documente sa propre boucle : un agent d'orchestration qui coordonne quatre sous-agents, 691 états capturés sans aucun avertissement, et 28 captures de l'interface Houdini sans modifier un seul octet du fichier HIP.</span></p>
+        </article>
+        <article>
+          <h3><span lang="en">UE 5.9 Preview tool survey</span><span lang="fr">Relevé des outils UE 5.9 Preview</span></h3>
+          <p><span lang="en">A written survey of the editor's MCP tools in UE 5.9 Preview: 317 tools, 450 calls.</span><span lang="fr">Un relevé écrit des outils MCP de l'éditeur dans UE 5.9 Preview : 317 outils, 450 appels.</span></p>
+        </article>
+        <article>
+          <h3>AIEsport</h3>
+          <p><span lang="en">Six agent seats run a broadcast together: scene, scheduler, director, commentator and two players.</span><span lang="fr">Six postes d'agents produisent ensemble une retransmission : scène, planification, réalisation, commentaire et deux joueurs.</span></p>
+        </article>
+        <article>
+          <h3>AgentTerminal</h3>
+          <p><span lang="en">My own Unreal Editor plugin that embeds a real terminal inside the editor.</span><span lang="fr">Mon propre plugin pour l'éditeur Unreal, qui intègre un vrai terminal dans l'éditeur.</span></p>
+        </article>
+        <article>
+          <h3><span lang="en">A stopped project</span><span lang="fr">Un projet arrêté</span></h3>
+          <p><span lang="en">One agent-run research project was audited and stopped, with the reasons written down.</span><span lang="fr">Un projet de recherche mené par des agents a été audité puis arrêté, raisons à l'appui, par écrit.</span></p>
+        </article>
+        <article>
+          <h3><span lang="en">Four lines, every time</span><span lang="fr">Quatre lignes, à chaque fois</span></h3>
+          <p class="pledge"><span lang="en">Every 2026 project here ends with the same four lines: what I did, what the agents did, what came from third parties, and its status and limits.</span><span lang="fr">Chaque projet de 2026 se termine par les mêmes quatre lignes : ce que j'ai fait, ce que les agents ont fait, ce qui vient de tiers, et son état et ses limites.</span></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- more work -->
+    <section id="more" aria-labelledby="more-h">
+      <div class="sec-head">
+        <h2 id="more-h"><span lang="en">More projects</span><span lang="fr">Autres projets</span></h2>
+        <p><span lang="en">An engine study, a game about commanding AI agents, and agents that play and broadcast their own matches.</span><span lang="fr">Une étude de moteurs, un jeu où l'on commande des agents IA, et des agents qui jouent et retransmettent leurs propres matchs.</span></p>
+      </div>
+      <div class="more">
+        <article class="wide">
+          <div class="plate">
+            <img src="media/e-zl12.jpg" srcset="media/e-zl12-1280.jpg 1280w, media/e-zl12.jpg 2560w" sizes="(min-width: 1600px) 1560px, 96vw" alt="Cutaway of the ZL-12 engine concept: compressor blades, a glowing detonation ring and a pink exhaust plume on a dark blue grid." loading="lazy">
+            <div class="band">
+              <span><b>IMPORTED ASSETS</b>0</span>
+              <span><b>CAPTURE</b>headless, from the command line</span>
             </div>
           </div>
-        </div>
-      </nav>
-    </header>
-    <main>
-        <section class="hautDePage" id="up">
-            <div class="text-center">
-                <div class="spinner-border" style="width: 3rem; height: 3rem;" role="status">
-                  <span class="visually-hidden">Loading...</span>
-                </div>
+          <div class="work-text">
+            <h3>ZL-12 &amp; P-540</h3>
+            <div class="body">
+              <p class="first"><span lang="en">Personal project, Unity 6. ZL-12 is a fictional variable-cycle rotating detonation engine concept; P-540 is a 540-class flat-six teaching model.</span><span lang="fr">Projet personnel, Unity 6. ZL-12 est un concept fictif de moteur à détonation rotative à cycle variable ; P-540 est un modèle pédagogique de six cylindres à plat, classe 540.</span></p>
+              <p class="claim"><span lang="en">Two engine visualisations with no imported assets. Geometry and sound are generated at runtime, editor scripts build the scenes, and every screenshot is captured headless, with the player state saved beside it.</span><span lang="fr">Deux visualisations de moteurs sans aucun asset importé. La géométrie et le son sont générés à l'exécution, des scripts d'éditeur construisent les scènes, et chaque capture est faite sans interface, avec l'état du lecteur enregistré à côté.</span></p>
+              <p class="meta">Unity 6, C# · <span lang="en">summer 2026</span><span lang="fr">été 2026</span></p>
+              <details class="credits"><summary><span lang="en">Credits</span><span lang="fr">Crédits</span></summary>
+                <dl class="credit-block">
+                  <dt>Me</dt><dd>I engineered the loop: workflow direction and acceptance.</dd>
+                  <dt>Agents</dt><dd>Runtime geometry and tool implementation (Codex).</dd>
+                  <dt>Third party</dt><dd>Unity 6; Unity CLI, Unity Pipeline, Unity Test Framework.</dd>
+                  <dt>Limits</dt><dd>Telemetry figures on the in-engine panels are historical project content, not new performance benchmarks.</dd>
+                </dl>
+              </details>
             </div>
-            <div class="presentation">
-                <h2>Bonjour</h2>
-                <img src="image/doge.jpg" id="doge" alt="doge">
+            <a class="go" href="https://www.artstation.com/artwork/QxngaZ" target="_blank" rel="noopener">ArtStation</a>
+          </div>
+        </article>
+
+        <article class="wide">
+          <div class="pair">
+            <div class="plate">
+              <video data-autoloop src="media/u-fleet.mp4" poster="media/u-fleet-before-1280.jpg" muted loop playsinline preload="none" aria-label="A fleet of small agent robots converges on a node under a ring gate, on white routes over a dark floor."></video>
+              <div class="band"><span><b>FLEET</b>13 → 16 agents, converging on one node</span><span><b>VIEW</b>native 4K game viewport, no HUD</span></div>
             </div>
-        </section>
-        <div class="introduction">
-            <h2 id="welcomingText" >Vous êtes là!</h2>
-            <p id="txtdirec">Faites un tour dans le menu en haut à droite et vous pourrez faire connaissance avec le créateur de ce site.</p>
+            <div class="plate">
+              <video data-autoloop src="media/u-pointmatrix.mp4" poster="media/u-matrix-amber-1280.jpg" muted loop playsinline preload="none" aria-label="A face made of amber dots on black, moving with a facial performance."></video>
+              <div class="band"><span><b>FACE</b>my own Live Link performance</span></div>
+            </div>
+          </div>
+          <div class="work-text">
+            <h3>ULTRACODE</h3>
+            <div class="body">
+              <p class="first"><span lang="en">GOBELINS AGATA year-one final project, juried June 2026. Solo.</span><span lang="fr">Projet de fin de première année, GOBELINS AGATA, jury de juin 2026. En solo.</span></p>
+              <p class="claim"><span lang="en">A real-time game in which you command a fleet of AI agents with four verbs: dispatch, steer, converge, recall. Right: the point-matrix face, a material driven by my own Live Link Face performance.</span><span lang="fr">Un jeu en temps réel où l'on commande une flotte d'agents IA avec quatre verbes : dispatch, steer, converge, recall. À droite : le visage en matrice de points, un matériau piloté par ma propre performance Live Link Face.</span></p>
+              <p class="meta">Unreal Engine 5.8, C++, MassEntity, Gaussian splatting · <span lang="en">June 2026</span><span lang="fr">juin 2026</span></p>
+              <div class="links"><a href="https://www.artstation.com/artwork/41XldW" target="_blank" rel="noopener"><span lang="en">ArtStation: the game</span><span lang="fr">ArtStation : le jeu</span></a><a href="https://www.artstation.com/artwork/Rqn56v" target="_blank" rel="noopener"><span lang="en">ArtStation: 3DGS and point-matrix face</span><span lang="fr">ArtStation : 3DGS et visage en points</span></a></div>
+              <details class="credits"><summary><span lang="en">Credits</span><span lang="fr">Crédits</span></summary>
+                <dl class="credit-block">
+                  <dt>Me</dt><dd>I engineered the loop and did the integration. The point-matrix face material is mine, driven by my own Live Link Face performance.</dd>
+                  <dt>Agents</dt><dd>Claude and Codex drove the editor through MCP; content and toolchain implementation.</dd>
+                  <dt>Third party</dt><dd>MetaHuman (Epic Games); PICOSplat; images generated with ComfyUI and Gemini; image-to-3D with Tripo and Hunyuan; trailer music generated with Suno.</dd>
+                  <dt>Limits</dt><dd>The v1 slice is playable and verified; the orchestration world is the version in production. HUD token counts are illustrative. The Light and Dark environments are procedural variants of one point cloud, not two captures. The scaled-up level is a test bed.</dd>
+                </dl>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article class="wide">
+          <div class="split">
+            <div class="media plate diagram has-list aies">
+              <div class="frame">
+                <svg viewBox="0 0 900 470" role="img" aria-label="Six agent seats around three games: scene, scheduler and director above; commentator and two players below.">
+                  <path class="d-l" d="M150 96 L330 190 M450 96 L450 190 M750 96 L570 190 M150 374 L330 290 M450 374 L450 290 M750 374 L570 290"/>
+                  <rect class="d-box" x="210" y="190" width="480" height="100" rx="2"/>
+                  <text x="234" y="232">Three games</text><text class="d-s" x="234" y="266">sky duel, iron compass, spacewar</text>
+                  <rect class="d-box" x="40" y="40" width="240" height="56" rx="2"/><text x="62" y="77">Scene</text>
+                  <rect class="d-box" x="330" y="40" width="240" height="56" rx="2"/><text x="352" y="77">Scheduler</text>
+                  <rect class="d-box" x="620" y="40" width="240" height="56" rx="2"/><text x="642" y="77">Director</text>
+                  <rect class="d-box" x="40" y="374" width="240" height="56" rx="2"/><text x="62" y="411">Commentator</text>
+                  <rect class="d-box" x="330" y="374" width="240" height="56" rx="2"/><text x="352" y="411">Player 1</text>
+                  <rect class="d-box" x="620" y="374" width="240" height="56" rx="2"/><text x="642" y="411">Player 2</text>
+                </svg>
+              </div>
+              <ol class="d-list"><li>Scene</li><li>Scheduler</li><li>Director</li><li>Commentator</li><li>Player 1</li><li>Player 2</li></ol>
+              <div class="band"><span><b>SEATS</b>6</span><span><b>GAMES</b>3</span></div>
+            </div>
+            <div class="body">
+              <h3>AIEsport</h3>
+              <p class="first"><span lang="en">September–October 2026. Paused at stage 4 of a 13-stage art pipeline.</span><span lang="fr">Septembre–octobre 2026. En pause à l'étape 4 d'un pipeline artistique en 13 étapes.</span></p>
+              <p class="claim"><span lang="en">Six agent seats (scene, scheduler, director, commentator and two players) play three small games and broadcast them. A data-driven art pipeline moved 2,115 hard-coded art values into a content-hashed resource pack.</span><span lang="fr">Six postes d'agents (scène, planification, réalisation, commentaire et deux joueurs) jouent à trois petits jeux et les retransmettent. Un pipeline artistique piloté par les données a déplacé 2 115 valeurs graphiques codées en dur vers un pack de ressources à hachage de contenu.</span></p>
+              <p class="meta">TypeScript, Vite, Express, MCP SDK, Phaser, Three.js</p>
+              <details class="credits"><summary><span lang="en">Credits</span><span lang="fr">Crédits</span></summary>
+                <dl class="credit-block">
+                  <dt>Me</dt><dd>I engineered the loop: direction, design decisions, sign-off at each stage, playtesting.</dd>
+                  <dt>Agents</dt><dd>Codex built the games and seats; Claude Code did review, the broadcast feed and the art pipeline.</dd>
+                  <dt>Third party</dt><dd>SKY DUEL and IRON COMPASS are original; SPACEWAR is a homage to Spacewar! (1962) with different mechanics.</dd>
+                  <dt>Limits</dt><dd>The commentary voice fix has not been re-checked in a real match. Visuals are low-poly and drawn in code. Interface and documents are in Chinese.</dd>
+                </dl>
+              </details>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- earlier -->
+    <section id="earlier" aria-labelledby="earlier-h">
+      <div class="sec-head">
+        <h2 id="earlier-h"><span lang="en">Earlier work</span><span lang="fr">Travaux antérieurs</span></h2>
+        <p><span lang="en">Hand-made shaders, VFX and level work, from before I worked in agent loops. On ArtStation.</span><span lang="fr">Shaders, VFX et niveaux faits à la main, avant le travail en boucles d'agents. Sur ArtStation.</span></p>
+      </div>
+      <div class="earlier">
+        <a href="https://www.artstation.com/artwork/lERzNG" target="_blank" rel="noopener">
+          <img src="media/f-npr.jpg" alt="Two Eiffel Tower test meshes, one in a stylised mint shader, one in a realistic shader." loading="lazy">
+          <h3><span lang="en">NPR rendering studies</span><span lang="fr">Études de rendu NPR</span></h3><p><span lang="en">Materials and post-process comparisons. Tower test mesh generated; character meshes by the Gummy Brawl team.</span><span lang="fr">Matériaux et comparaisons de post-traitement. Maillage de test de la tour généré ; personnages de l'équipe Gummy Brawl.</span></p>
+        </a>
+        <a href="https://www.artstation.com/artwork/Jr3xza" target="_blank" rel="noopener">
+          <img src="media/f-matrix.jpg" alt="Digital rain of glyphs in pink and blue on black." loading="lazy">
+          <h3><span lang="en">VFX technical library</span><span lang="fr">Bibliothèque technique VFX</span></h3><p><span lang="en">Materials, VFX and scene scripts. Includes a two-person course project.</span><span lang="fr">Matériaux, VFX et scripts de scène. Comprend un projet de cours en binôme.</span></p>
+        </a>
+        <a href="https://www.artstation.com/artwork/9BN1mo" target="_blank" rel="noopener">
+          <img src="media/f-gravity.jpg" alt="Particles stream out of a stained-glass rose window seen from below." loading="lazy">
+          <h3>Gravity</h3><p><span lang="en">Level, atmosphere, VFX and integration. Gravity controller from Epic's sample.</span><span lang="fr">Niveau, ambiance, VFX et intégration. Contrôleur de gravité issu de l'exemple d'Epic.</span></p>
+        </a>
+        <a href="https://www.artstation.com/artwork/kNZBo0" target="_blank" rel="noopener">
+          <img src="media/f-beam.jpg" alt="A purple and gold robot fires a spiral beam in a neon arena." loading="lazy">
+          <h3>Beam!</h3><p><span lang="en">IIM team project. The VFX and custom shaders shown are mine; character and environment art by the team.</span><span lang="fr">Projet d'équipe IIM. Les VFX et shaders présentés sont les miens ; personnages et décors par l'équipe.</span></p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- about -->
+    <section id="about" aria-labelledby="about-h">
+      <div class="sec-head">
+        <h2 id="about-h"><span lang="en">About</span><span lang="fr">Profil</span></h2>
+      </div>
+      <div class="about">
+        <dl>
+          <dt><span lang="en">Now</span><span lang="fr">Actuellement</span></dt>
+          <dd><span lang="en">Mastère Advanced Game Creation &amp; Real-Time Applications (AGATA), GOBELINS Paris, 2025–2027, second year.</span><span lang="fr">Mastère Advanced Game Creation &amp; Real-Time Applications (AGATA), GOBELINS Paris, 2025–2027, en deuxième année.</span></dd>
+          <dt><span lang="en">Before</span><span lang="fr">Avant</span></dt>
+          <dd><span lang="en">Bachelor in Video Games, Game Art, IIM Paris, 2022–2025.</span><span lang="fr">Bachelor Jeux Vidéo, Game Art, IIM Paris, 2022–2025.</span></dd>
+          <dt><span lang="en">Engines</span><span lang="fr">Moteurs</span></dt>
+          <dd>Unreal Engine 5 · Houdini · Unity</dd>
+          <dt><span lang="en">Languages</span><span lang="fr">Langues</span></dt>
+          <dd><span lang="en">Mandarin (native), French and English (fluent).</span><span lang="fr">Mandarin (langue maternelle), français et anglais (courants).</span></dd>
+          <dt><span lang="en">Looking for</span><span lang="fr">Recherche</span></dt>
+          <dd><span lang="en">5–6 month internship from February 2027 · Mon–Wed in company · Île-de-France or remote</span><span lang="fr">Stage de 5 à 6 mois à partir de février 2027 · lundi–mercredi en entreprise · Île-de-France ou télétravail</span></dd>
+        </dl>
+        <div class="contact">
+          <a class="addr" href="mailto:gao_haihan_leo@outlook.com">gao_haihan_leo@outlook.com</a>
+          <a href="https://www.linkedin.com/in/leo-gao-haihan-ga" target="_blank" rel="noopener">linkedin.com/in/leo-gao-haihan-ga</a>
+          <a href="https://www.artstation.com/leogao" target="_blank" rel="noopener">artstation.com/leogao</a>
+          <a href="https://vimeo.com/1224286092" target="_blank" rel="noopener">vimeo.com/1224286092</a>
         </div>
-        <div class="lolgoodmeme">
-          <img src="image/look.jpg" id="looking" alt="lookmeme">
-          <p id="comment"></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ================================================================ DESTROYER -->
+<main class="view" data-view="destroyer" hidden>
+  <div class="wrap">
+    <div class="case-top">
+      <a class="back" href="#work">All work</a>
+      <p class="first" lang="fr">Page en anglais.</p>
+      <h1 class="case-title">Destroyer (fan art)</h1>
+      <p class="first">Fan art of the Destroyer armour from Marvel's film Thor (2011). Non-commercial.</p>
+      <p class="case-claim">A 34-second film in which every pixel is ray-marched in a WebGL2 fragment shader and every sound is synthesised in WebAudio, with no models, no textures and no audio samples. Before it, a Houdini-built armour destroyed in Unreal.</p>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Solo. I engineered the loop: direction, form and staging decisions, acceptance</dd></div>
+        <div><dt>Tools</dt><dd>WebGL2, WebAudio; Houdini 22.0.429; Unreal Engine 5.8</dd></div>
+        <div><dt>Dates</dt><dd>14–30 September 2026</dd></div>
+        <div><dt>Context</dt><dd>Self-initiated during the GOBELINS “Houdini + Python Bootcamp”. Both films finished.</dd></div>
+      </dl>
+    </div>
+
+    <div class="film">
+      <video controls preload="metadata" playsinline poster="media/d-step.jpg" src="media/destroyer-film.mp4"></video>
+      <p class="cap">The WebGL film, 1080p24, with its synthesised soundtrack: 816 frames, 34 s, 48 samples per pixel. The end title reads: <i>A world drawn in distance fields and scored in code.</i></p>
+    </div>
+    <div class="live" data-live>
+      <a class="btn" href="live/destroyer.html" target="_blank" rel="noopener">Run it live in the browser</a>
+      <p>A single ~250 KiB HTML file renders the film and its sound in real time; you can play, pause and drag through time. A cold start, from compiling the shaders to playback, took 34–47 s in our tests, depending on the machine.</p>
+    </div>
+
+    <div class="block">
+      <h2>Two versions</h2>
+      <div class="twin">
+        <article>
+          <div class="plate"><video controls muted preload="metadata" playsinline poster="media/d-ue-beam.jpg" src="media/destroyer-ue.mp4"></video></div>
+          <h3>Houdini → Unreal</h3>
+          <ul>
+            <li>471 rigid armour plates, rigged with KineFX</li>
+            <li>Destruction baked and played back in Unreal Engine 5.8</li>
+            <li>Environment: a Gaussian-splat scene generated with Hunyuan3D</li>
+            <li>30 s film, 1080p24 (shown here without sound)</li>
+          </ul>
+        </article>
+        <article>
+          <div class="plate"><img src="media/d-garden-1280.jpg" alt="Behind the breached wall: a long pool leads to a backlit tree, cypresses and flower beds, birds in a dusk sky." loading="lazy"></div>
+          <h3>Procedural remake, WebGL2</h3>
+          <ul>
+            <li>Every pixel ray-marched through signed-distance fields</li>
+            <li>Every sound sample synthesised in WebAudio</li>
+            <li>816 frames, 1080p24, 48 samples per pixel</li>
+            <li>Live single-file build, ~250 KiB</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Inside the WebGL version</h2>
+      <div class="how">
+        <figure>
+          <img src="media/d-helmet.jpg" alt="Close-up of the louvred helmet against a blue-violet sky." loading="lazy">
+          <figcaption><p class="fig">16</p><h3>Rigid bones</h3><p>The armour is built from distance-field shapes carried by 16 rigid bones.</p></figcaption>
+        </figure>
+        <figure>
+          <img src="media/d-breach-1280.jpg" alt="The breached wall: stepped broken bricks frame a backlit tree and a flight of birds." loading="lazy">
+          <figcaption><p class="fig">168</p><h3>Rigid bodies</h3><p>Pre-computed once, at start-up, into 60 Hz trajectories. No cache.</p></figcaption>
+        </figure>
+        <figure>
+          <img src="media/d-visor-1280.jpg" alt="The visor slides open on a vertical furnace; sparks are drawn into it." loading="lazy">
+          <figcaption><p class="fig">48</p><h3>Samples per pixel</h3><p>One set of 48 sub-frame samples per pixel solves anti-aliasing, depth of field, motion blur, soft shadows and glossy reflections at once. The 3840×2160 stills here are re-renders of film frames at the same 48 samples.</p></figcaption>
+        </figure>
+        <figure>
+          <img src="media/d-beam-1280.jpg" alt="The beam strikes the wall at the base; molten paving glows." loading="lazy">
+          <figcaption><p class="fig">9</p><h3>Shots</h3><p>Nine shots in 34 seconds, from the first ember to the garden behind the wall.</p></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Frame 425, taken apart</h2>
+      <div class="series" style="--n: 3">
+        <figure><img src="media/d-beam-1280.jpg" alt="Final frame 425: the beam strikes the ornamented wall, bricks fly." loading="lazy"><figcaption>final, 48 samples per pixel</figcaption></figure>
+        <figure><img src="media/d-normals.jpg" alt="The same frame as world-space normals: the wall, its pilasters and the flying bricks in flat false colours." loading="lazy"><figcaption>world normals</figcaption></figure>
+        <figure><img src="media/d-steps.jpg" alt="The same frame as a heat map of ray-march steps per pixel, dark on the wall face, bright along the ground and the sky line." loading="lazy"><figcaption>ray-march steps per pixel <span class="legend"><span>8</span><i></i><span>176</span></span></figcaption></figure>
+      </div>
+      <p class="cap">Same camera, same frame. Primary rays take 8 to 176 march steps per pixel: median 18, 95th percentile 64. The beam's volume is composited afterwards, so the geometry passes show the wall behind it.</p>
+    </div>
+
+    <div class="block">
+      <h2>Credits</h2>
+      <dl class="credit-block">
+        <dt>Me</dt><dd>I engineered the loop: direction, form and staging decisions, acceptance.</dd>
+        <dt>Agents</dt><dd>The Houdini network, the Unreal bake and the WebGL implementation, by Codex and Claude Code; each stage is recorded in the project files.</dd>
+        <dt>Third party</dt><dd>The character: the Destroyer armour from Marvel's Thor (2011), as non-commercial fan art. Concept reference images were generated. Unreal version: the environment is a Hunyuan3D-generated Gaussian-splat scene; PICO Splat is a third-party plugin, locally modified; sound effects are CC0, from Freesound (Nox_Sound, AGMoneyTrigga, LilMati, msavioti, Sheyvan, roman_cgr, fthgurdy) and Kenney's Sci-Fi Sounds and Impact Sounds.</dd>
+        <dt>Limits</dt><dd>Unreal version: the beam is too wide, the melting is blocky, and translucent splat sorting is approximate. The remake redesigns the form, the wall pattern and the garden; it is not a copy of the Unreal version.</dd>
+      </dl>
+    </div>
+    <nav class="next" aria-label="Projects"><a href="#work">All work</a><a href="#house">Next: Procedural House</a></nav>
+  </div>
+</main>
+
+<!-- ================================================================ HOUSE -->
+<main class="view" data-view="house" hidden>
+  <div class="wrap">
+    <div class="case-top">
+      <a class="back" href="#work">All work</a>
+      <p class="first" lang="fr">Page en anglais.</p>
+      <h1 class="case-title">Procedural House</h1>
+      <p class="first">Course project: “Procedural Modeling in Houdini”, taught by Antonis Fort at GOBELINS. Built from his starter file, AF_00_HouseGenerator.hipnc.</p>
+      <p class="case-claim">One spline is the only input. A PCG shape grammar inside Unreal rebuilds the whole house from it: 691 full rebuilds in the demo, with a median of 1.731 s each.</p>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Solo. I engineered the loop: art direction, design rules, milestone acceptance</dd></div>
+        <div><dt>Tools</dt><dd>Houdini 22.0.466; Unreal Engine 5.8.4; UE 5.9 Preview (PCG Shape Grammar, Geometry Script, Python nodes)</dd></div>
+        <div><dt>Dates</dt><dd>5–26 November 2026</dd></div>
+        <div><dt>Status</dt><dd>Finished; handed in on 26 November 2026</dd></div>
+      </dl>
+    </div>
+
+    <div class="plate" style="margin-top: 28px">
+      <img src="media/h-spline.jpg" srcset="media/h-spline-1280.jpg 1280w, media/h-spline.jpg 2560w" sizes="(min-width: 1600px) 1560px, 96vw" alt="An L-shaped colonial house with dormers and a red base course, and in front of it the yellow spline with three control points that generated it." loading="eager">
+      <div class="band"><span><b>INPUT</b>this yellow line, three points</span><span><b>OUTPUT</b>the whole house</span></div>
+    </div>
+    <p class="cap">The spline drawn in front of the house it generated: the house saved in Unreal, redrawn in Houdini's OpenGL view with the line shifted toward the camera so it reads; glass simplified to opaque.</p>
+
+    <div class="film">
+      <video controls muted preload="metadata" playsinline poster="media/h-overview-1280.jpg" src="media/house-demo.mp4"></video>
+      <p class="cap">The hand-in video, 43.63 s, 1080p30. Frame-stepped capture: while the spline moves, every frame is its own full PCG rebuild (691 states in all); holds repeat a frame. Played back at 30 fps; it is not a live screen recording.</p>
+    </div>
+
+    <div class="block">
+      <h2>Two generations</h2>
+      <div class="twin">
+        <article>
+          <div class="plate"><img src="media/h-arcs.jpg" alt="A long house bent along an arc, dormers following the curve of the roof." loading="lazy">
+            <div class="band"><span><b>TEST HOUSES</b>14: straight, folded 30–120°, arcs</span></div></div>
+          <h3>v3 · Rules inside the engine (UE 5.9 Preview)</h3>
+          <ul>
+            <li>The spline is the only input</li>
+            <li>PCG Shape Grammar, Geometry Script and Python nodes, all inside the engine</li>
+            <li>Edit the spline and regenerate: the whole house is rebuilt</li>
+          </ul>
+        </article>
+        <article>
+          <div class="figures" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+            <div><p class="fig">6</p><p>HDAs</p></div>
+            <div><p class="fig">18</p><p>parameter templates</p></div>
+            <div><p class="fig">3</p><p>architectural tiers</p></div>
+            <div><p class="fig">1</p><p>Houdini network</p></div>
+          </div>
+          <h3>v2 · Three-tier generator (Houdini)</h3>
+          <ul>
+            <li>Three architectural tiers from one Houdini network</li>
+            <li>Layers and modules exported as OBJ, assembled in Unreal Engine 5.8.4</li>
+            <li>In Unreal the tiers are baked results to switch between</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Three tiers, one core</h2>
+      <div class="series" style="--n: 3">
+        <figure><img src="media/h-tier0.jpg" alt="Tier 0: a compact two-storey villa with a hipped roof and two chimneys." loading="lazy"><figcaption>tier 0 · villa</figcaption></figure>
+        <figure><img src="media/h-tier1.jpg" alt="Tier 1: the villa grown into a longer house with a mansard tower." loading="lazy"><figcaption>tier 1 · cottage villa</figcaption></figure>
+        <figure><img src="media/h-tier2.jpg" alt="Tier 2: a palace with a green dome, two mansard pavilions and a columned portico." loading="lazy"><figcaption>tier 2 · palace</figcaption></figure>
+      </div>
+      <p class="cap">v2, Houdini. Same camera, same light, same ground. The art direction was that rank shows as growth: the three tiers share one core.</p>
+    </div>
+
+    <div class="block">
+      <h2>Parameter study</h2>
+      <a href="media/h-variants.jpg" target="_blank" rel="noopener" class="plate" style="background: #0e0f11"><img src="media/h-variants-1280.jpg" srcset="media/h-variants-1280.jpg 1280w, media/h-variants.jpg 2560w" sizes="(min-width: 1600px) 1560px, 96vw" alt="Twenty Houdini OpenGL views of the generator in a grid: columns vary wing width, floor heights, roof pitch, dome height and the random seed; each cell carries its dimensions, instance count and zero errors and warnings." loading="lazy" style="aspect-ratio: auto"></a>
+      <p class="cap">Twenty variants from the v2 generator in Houdini's OpenGL view: wing width, floor heights, roof pitch, dome height and the parameter seed. Each cell carries its measured dimensions, instance count, errors and warnings. Open for full size.</p>
+    </div>
+
+    <div class="block">
+      <h2>One graph, twelve splines</h2>
+      <div class="splines">
+        <figure><img src="media/h-s01.jpg" alt="Generated house for a fold, 90° spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>fold, 90°</figcaption></figure>
+        <figure><img src="media/h-s02.jpg" alt="Generated house for a fold, 118° spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>fold, 118°</figcaption></figure>
+        <figure><img src="media/h-s03.jpg" alt="Generated house for a fold, 33° spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>fold, 33°</figcaption></figure>
+        <figure><img src="media/h-s04.jpg" alt="Generated house for a fold, other legs spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>fold, other legs</figcaption></figure>
+        <figure><img src="media/h-s05.jpg" alt="Generated house for a stretch, 6 m spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>stretch, 6 m</figcaption></figure>
+        <figure><img src="media/h-s06.jpg" alt="Generated house for a stretch, 12 m spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>stretch, 12 m</figcaption></figure>
+        <figure><img src="media/h-s07.jpg" alt="Generated house for a stretch, 18 m spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>stretch, 18 m</figcaption></figure>
+        <figure><img src="media/h-s08.jpg" alt="Generated house for a stretch, 30 m spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>stretch, 30 m</figcaption></figure>
+        <figure><img src="media/h-s09.jpg" alt="Generated house for a bend, straight spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>bend, straight</figcaption></figure>
+        <figure><img src="media/h-s10.jpg" alt="Generated house for a bend, convex R 20 m spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>bend, convex R 20 m</figcaption></figure>
+        <figure><img src="media/h-s11.jpg" alt="Generated house for a bend, concave R 40 m spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>bend, concave R 40 m</figcaption></figure>
+        <figure><img src="media/h-s12.jpg" alt="Generated house for a bend, concave R 20 m spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>bend, concave R 20 m</figcaption></figure>
+      </div>
+      <p class="cap">Raw captures from the hand-in, no overlays. The yellow line is the spline, the only input; everything under it is generated.</p>
+    </div>
+
+    <div class="block">
+      <h2>The PCG graph</h2>
+      <div class="plate"><img src="media/h-pcg.jpg" alt="The PCG graph in the Unreal Engine 5.9 Preview editor." loading="lazy" style="aspect-ratio: auto"></div>
+      <p class="cap">The whole house in one PCG graph (UE 5.9 Preview): shape grammar, Geometry Script components and Python nodes.</p>
+    </div>
+
+    <div class="block">
+      <h2>Generated houses</h2>
+      <div class="gallery">
+        <figure class="g6"><img src="media/h-crescent.jpg" srcset="media/h-crescent-1280.jpg 1280w, media/h-crescent.jpg 2560w" sizes="96vw" alt="Crescent street: a long curved house and a smaller house across the road." loading="lazy"></figure>
+        <figure class="g3"><img src="media/h-street-1280.jpg" alt="Main street at eye level, houses on both sides." loading="lazy"><figcaption>Main street, eye level</figcaption></figure>
+        <figure class="g3"><img src="media/h-top-1280.jpg" alt="Top view: houses following the street's straight runs, folds and arcs." loading="lazy"><figcaption>Top view: each house follows its own spline</figcaption></figure>
+        <figure class="g2"><img src="media/h-entrance-1280.jpg" alt="Entrance porch with columns, pediment and brick steps." loading="lazy"><figcaption>Porch</figcaption></figure>
+        <figure class="g2"><img src="media/h-dormer-1280.jpg" alt="Dormers on a shingled roof." loading="lazy"><figcaption>Dormers</figcaption></figure>
+        <figure class="g2"><img src="media/h-elevation-1280.jpg" alt="Front elevation of a long two-storey house with nine dormers." loading="lazy"><figcaption>Front elevation</figcaption></figure>
+      </div>
+      <p class="cap">3840×2160 stills from the demo level, flat-colour materials.</p>
+    </div>
+
+    <div class="block">
+      <h2>Credits</h2>
+      <dl class="credit-block">
+        <dt>Me</dt><dd>I engineered the loop and made its calls, as recorded on page 20 of the hand-in:
+          <ul style="margin: 8px 0 0; padding-left: 1.1em; display: grid; gap: 4px">
+            <li>Art direction: rank shows as growth, and the three tiers share one core.</li>
+            <li>Design rules: structure kept apart from style, and a written principles file for every build.</li>
+            <li>Threw out the first, all-VEX version and had it rebuilt with the course's method.</li>
+            <li>Moved v3 into UE 5.9 Preview, built from engine-generated components.</li>
+            <li>Set the range of spline shapes it supports.</li>
+            <li>Accepted each milestone on the rendered images; the residential tier's look passed on 17 November 2026.</li>
+          </ul></dd>
+        <dt>Agents</dt><dd>Claude Code built the Houdini generator, the Unreal spline house and the reproducible capture tools. Gemini rewrote the tone of the documentation.</dd>
+        <dt>Third party</dt><dd>The course “Procedural Modeling in Houdini” by Antonis Fort and his starter file AF_00_HouseGenerator.hipnc. The teacher's files and course material are not distributed.</dd>
+        <dt>Limits</dt><dd>Flat-colour materials; no collision; near-straight arcs are missing the gable triangle (not fixed); the demo video is a frame-stepped full rebuild played back, not a live recording; whether dragging the spline in the editor rebuilds the house automatically has not been verified.</dd>
+      </dl>
+    </div>
+    <nav class="next" aria-label="Projects"><a href="#destroyer">Previous: Destroyer</a><a href="#npc">Next: On-device AI NPC</a></nav>
+  </div>
+</main>
+
+<!-- ================================================================ NPC -->
+<main class="view" data-view="npc" hidden>
+  <div class="wrap">
+    <div class="case-top">
+      <a class="back" href="#work">All work</a>
+      <p class="first" lang="fr">Page en anglais.</p>
+      <h1 class="case-title">On-device AI NPC</h1>
+      <p class="first">Personal project. Prototype.</p>
+      <p class="case-claim">A character that runs entirely on a local machine, and whose mood decides how it is drawn. Listening, thinking and speaking go through NVIDIA ACE; the character's emotion is an input to the renderer.</p>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Solo. I engineered the loop and designed the two rendering controls, emotion and drama</dd></div>
+        <div><dt>Tools</dt><dd>Unreal Engine 5.8; NVIDIA ACE (language model, TTS, ASR); MetaHuman via Live Link; Substrate Toon; ONNX / NNE</dd></div>
+        <div><dt>Built with</dt><dd>Agents driving the editor through MCP, and AgentTerminal, my plugin that embeds a real terminal in the Unreal Editor</dd></div>
+        <div><dt>Status</dt><dd>Prototype</dd></div>
+      </dl>
+    </div>
+    <div class="plate" style="margin-top: 28px">
+      <img src="media/n-hero.jpg" srcset="media/n-hero-1280.jpg 1280w, media/n-hero.jpg 2560w" sizes="(min-width: 1600px) 1560px, 96vw" alt="The character in three-quarter view on a slate studio backdrop: MetaHuman hair strands, brown irises with highlights, toon shadows on the cheek and neck." loading="eager">
+      <div class="band"><span><b>RUNS</b>entirely on-device</span><span><b>SHADING</b>Substrate Toon, driven by emotion</span></div>
+    </div>
+
+    <div class="block">
+      <h2>The emotion decides the shading</h2>
+      <div class="series face">
+        <figure><img src="media/n-calm.jpg" alt="Calm: a narrow shadow along the nose and under the jaw." loading="lazy"><figcaption>calm</figcaption></figure>
+        <figure><img src="media/n-happy.jpg" alt="Happy: the shadow climbs over the cheek and around the eye." loading="lazy"><figcaption>happy</figcaption></figure>
+        <figure><img src="media/n-sad.jpg" alt="Sad: a broad shadow down the side of the face and across the neck." loading="lazy"><figcaption>sad</figcaption></figure>
+        <figure><img src="media/n-angry.jpg" alt="Angry: harder, blockier shadow shapes across the face." loading="lazy"><figcaption>angry</figcaption></figure>
+      </div>
+      <p class="cap">Same camera, same key light, same character, same expression: what the emotion changes is the shading. The full-screen emotion grade is switched off here so the face can be read.</p>
+    </div>
+
+    <div class="film">
+      <video controls preload="metadata" playsinline poster="media/n-dialogue.jpg" src="media/npc-dialogue.mp4"></video>
+      <p class="cap">One real exchange, run locally, 31.5 s, native 1080p30, with sound. The model chose <i>happy</i>. Ink lines switch on at about 16 s and off at 23 s. The spoken reply is 2.86 s long; the rest is a fixed-camera comparison.</p>
+    </div>
+
+    <div class="block">
+      <h2>Drama</h2>
+      <div class="series face" style="--n: 3">
+        <figure><img src="media/n-drama-low.jpg" alt="Low drama: softer, smaller shadow shapes." loading="lazy"><figcaption>drama · low</figcaption></figure>
+        <figure><img src="media/n-drama-mid.jpg" alt="Medium drama: larger shadow shapes." loading="lazy"><figcaption>drama · mid</figcaption></figure>
+        <figure><img src="media/n-drama-high.jpg" alt="High drama: hard-edged colour blocks on the nose, cheek and mouth." loading="lazy"><figcaption>drama · high</figcaption></figure>
+      </div>
+      <p class="cap">Drama is the second control: one emotion, three settings, and the shadow blocks harden as it rises. Ink lines are a separate switch; the film above turns them on and off.</p>
+    </div>
+
+    <div class="block">
+      <h2>Pipeline</h2>
+      <div class="diagram has-list">
+        <div class="scroll-x">
+          <svg viewBox="0 0 1600 620" role="img" aria-label="On one machine: NVIDIA ACE listens, thinks and speaks; the MetaHuman face is driven via Live Link; the renderer (Substrate Toon) takes two controls I designed, emotion and drama, which decide the image.">
+                <path class="d-path" d="M0 430 L1600 430"/>
+                <text class="d-s" x="70" y="490">voice in</text>
+                <text class="d-s" x="1530" y="490" text-anchor="end">image out</text>
+                <path class="d-l" d="M960 150 L960 270 M1180 150 L1180 270"/>
+                <rect class="d-box" x="70" y="270" width="320" height="160" rx="2"/>
+                <text x="98" y="326">Dialogue</text><text class="d-s" x="98" y="366">NVIDIA ACE</text><text class="d-s" x="98" y="392">ASR · LLM · TTS</text>
+                <rect class="d-box" x="470" y="270" width="320" height="160" rx="2"/>
+                <text x="498" y="326">Face</text><text class="d-s" x="498" y="366">MetaHuman</text><text class="d-s" x="498" y="392">via Live Link</text>
+                <rect class="d-box" x="870" y="270" width="400" height="160" rx="2"/>
+                <text x="898" y="326">Rendering</text><text class="d-s" x="898" y="366">Substrate Toon</text>
+                <rect class="d-me" x="870" y="70" width="180" height="80" rx="2"/><text class="d-me-t" x="896" y="120">Emotion</text>
+                <rect class="d-me" x="1090" y="70" width="180" height="80" rx="2"/><text class="d-me-t" x="1116" y="120">Drama</text>
+                <text class="d-s" x="1300" y="104">the two rendering</text><text class="d-s" x="1300" y="130">controls I designed</text>
+                <circle class="d-pt" cx="390" cy="430" r="7"/><circle class="d-pt" cx="790" cy="430" r="7"/><circle class="d-pt" cx="1270" cy="430" r="7"/>
+                            </svg>
         </div>
-    </main>
-    <footer class="totop">
-        <a href="#up">RETURN TO TOP</a> 
-    </footer>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.min.js" integrity="sha384-IDwe1+LCz02ROU9k972gdyvl+AESN10+x7tBKgc9I5HFtuNz0wWnPclzo6p9vxnk" crossorigin="anonymous"></script>
-    <script src="script/script.js"></script>
+        <ol class="d-list">
+          <li>Dialogue <span>NVIDIA ACE: listen, think, speak</span></li>
+          <li>Face <span>MetaHuman via Live Link</span></li>
+          <li>Rendering <span>Substrate Toon, with two controls I designed: emotion and drama</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Style network</h2>
+      <div class="figures">
+        <div><p class="fig">252</p><p>training frames captured from my own engine viewport, 2032×1113</p></div>
+        <div><p class="fig">~0.82 M</p><p>parameters in the encoder–decoder</p></div>
+        <div><p class="fig">12,000</p><p>training steps</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Credits</h2>
+      <dl class="credit-block">
+        <dt>Me</dt><dd>I engineered the loop and designed the two rendering controls, emotion and drama, that decide how the face is drawn. I set the direction of the NVIDIA ACE integration, accepted each step, and wrote AgentTerminal, my own plugin that embeds a real terminal in the Unreal Editor.</dd>
+        <dt>Agents</dt><dd>Drove the editor through MCP for materials, the level, cameras, screenshots and imports; training export and tool implementation. For these captures: a separate studio level and project-local eye and face materials that sample the original iris and sclera textures; vendor assets untouched.</dd>
+        <dt>Third party</dt><dd>MetaHuman (Epic Games), including its hair strands; NVIDIA ACE; ONNX / NNE and local models. The private style-reference set is not distributed.</dd>
+        <dt>Limits</dt><dd>Prototype. “On-device” does not mean that every component runs on the GPU. At high drama the nose bridge, cheeks and mouth corners turn into hard-edged colour blocks; the lips are soft in close-up; only the studio camera positions shown here have been checked.</dd>
+      </dl>
+    </div>
+    <nav class="next" aria-label="Projects"><a href="#house">Previous: Procedural House</a><a href="#more">More projects</a></nav>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>GAO Haihan · 2026</span>
+    <span lang="en">This site was built end to end by AI agents, in a loop I engineered.</span>
+    <span lang="fr">Ce site a été construit de bout en bout par des agents IA, dans une boucle que j'ai conçue.</span>
+  </div>
+</footer>
+
+<dialog class="reel" id="reel" aria-label="Demo reel">
+  <video id="reel-video" controls playsinline preload="none" src="media/reel.mp4" poster="media/hero-loop.jpg"></video>
+  <div class="bar"><span><span lang="en">Demo reel v2.1 · 44 s · 2026 work only · music: “Digital Lemonade”, Kevin MacLeod, CC BY 4.0</span><span lang="fr">Bande démo v2.1 · 44 s · projets de 2026 uniquement · musique : « Digital Lemonade », Kevin MacLeod, CC BY 4.0</span></span><button type="button" id="close-reel"><span lang="en">Close</span><span lang="fr">Fermer</span></button></div>
+</dialog>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const views = [...document.querySelectorAll('.view')];
+  const caseViews = new Set(views.map(v => v.dataset.view).filter(v => v !== 'home'));
+
+  /* language: stored choice, else the browser's language */
+  const setLang = (lang) => {
+    root.dataset.lang = lang;
+    root.lang = lang;
+    document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
+    document.querySelectorAll('[data-cv]').forEach(a => a.href = 'cv/GAO_Haihan_CV_' + (lang === 'fr' ? 'FR' : 'EN') + '.pdf');
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  };
+  let initial = 'en';
+  try { initial = localStorage.getItem('lang') || ((navigator.language || '').toLowerCase().startsWith('fr') ? 'fr' : 'en'); } catch (e) {}
+  setLang(initial);
+  document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+
+  /* views: #destroyer, #house, #npc are pages; any other hash is a place on the home page */
+  const show = () => {
+    const id = location.hash.slice(1);
+    const name = caseViews.has(id) ? id : 'home';
+    views.forEach(v => v.hidden = v.dataset.view !== name);
+    if (name !== 'home') { window.scrollTo(0, 0); document.title = document.querySelector(`[data-view="${name}"] h1`).textContent + ' · GAO Haihan'; }
+    else {
+      document.title = 'GAO Haihan';
+      const el = id && document.getElementById(id);
+      if (el && id !== 'top') el.scrollIntoView(); else window.scrollTo(0, 0);
+    }
+    document.querySelectorAll('.top nav a[href^="#"]').forEach(a => a.removeAttribute('aria-current'));
+  };
+  window.addEventListener('hashchange', show);
+  show();
+
+  /* hero loop: only plays when motion is welcome */
+  const loop = document.getElementById('hero-loop');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const syncLoop = () => { if (still.matches) loop.pause(); else loop.play().catch(() => {}); };
+  syncLoop(); still.addEventListener('change', syncLoop);
+
+  /* silent project loops: play only while on screen, never when reduced motion is asked for */
+  const autoloops = [...document.querySelectorAll('video[data-autoloop]')];
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      const v = en.target;
+      if (en.isIntersecting && !still.matches) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+    }), { threshold: 0.35 });
+    autoloops.forEach(v => io.observe(v));
+  }
+
+  /* reel */
+  const dlg = document.getElementById('reel'), rv = document.getElementById('reel-video');
+  document.getElementById('open-reel').addEventListener('click', () => { dlg.showModal(); rv.play().catch(() => {}); });
+  const closeReel = () => { rv.pause(); dlg.close(); };
+  document.getElementById('close-reel').addEventListener('click', closeReel);
+  dlg.addEventListener('close', () => rv.pause());
+
+  /* copy e-mail */
+  const copyBtn = document.getElementById('copy-mail');
+  copyBtn.addEventListener('click', () => {
+    const addr = 'gao_haihan_leo@outlook.com';
+    const done = () => { copyBtn.querySelectorAll('span').forEach(s => s.textContent = s.lang === 'fr' ? 'Copiée' : 'Copied'); };
+    navigator.clipboard.writeText(addr).then(done).catch(() => {
+      const r = document.createRange(); r.selectNodeContents(copyBtn.previousElementSibling);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    });
+  });
+
+  /* the live renderer is not part of the preview build */
+  if (root.dataset.build === 'preview') document.querySelectorAll('[data-live]').forEach(el => el.hidden = true);
+})();
+</script>
+
 </body>
 </html>
