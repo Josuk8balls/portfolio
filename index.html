@@ -434,17 +434,17 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
             <img src="media/n-hero.jpg" srcset="media/n-hero-1280.jpg 1280w, media/n-hero.jpg 2560w" sizes="(min-width: 1600px) 1560px, 96vw" alt="A toon-shaded MetaHuman character with short black hair and a white T-shirt, three-quarter view on a slate studio backdrop; hard-edged shadow shapes fall across the cheek and neck." loading="lazy">
             <div class="band">
               <span lang="en"><b>RUNS</b>entirely on-device</span>
-              <span lang="en"><b>EMOTION</b>picks the face-shadow shape</span>
+              <span lang="en"><b>EMOTION</b>chosen by the model with each reply</span>
               <span lang="en"><b>ENGINE</b>UE 5.8, NVIDIA ACE</span>
               <span lang="fr"><b>EXÉCUTION</b>entièrement en local</span>
-              <span lang="fr"><b>ÉMOTION</b>choisit la forme des ombres du visage</span>
+              <span lang="fr"><b>ÉMOTION</b>choisie par le modèle à chaque réponse</span>
               <span lang="fr"><b>MOTEUR</b>UE 5.8, NVIDIA ACE</span>
             </div>
           </a>
           <div class="work-text">
             <h3><span lang="en">On-device AI NPC</span><span lang="fr">PNJ à IA embarquée</span></h3>
             <div class="body">
-              <p class="claim"><span lang="en">A character that runs entirely on a local machine, with its emotion wired directly into the renderer. Switch the emotion and the shadow shapes on the face change with it.</span><span lang="fr">Un personnage IA qui tourne entièrement en local, et dont l'émotion est branchée directement sur le rendu. Quand l'émotion change, la forme des ombres sur le visage change avec elle.</span></p>
+              <p class="claim"><span lang="en">A character you talk to, running entirely on a local machine. With each reply the model also picks an emotion, and that emotion changes how the character is drawn: the colour of the frame and the shadow shapes on the face.</span><span lang="fr">Un personnage IA avec qui l'on parle, qui tourne entièrement en local. À chaque réponse, le modèle choisit aussi une émotion, et cette émotion change la façon dont le personnage est dessiné : la couleur de l'image et la forme des ombres sur le visage.</span></p>
               <p class="first"><span lang="en">Personal project. Prototype.</span><span lang="fr">Projet personnel. Prototype.</span></p>
               <p class="meta">Unreal Engine 5.8, NVIDIA ACE, MetaHuman, Substrate Toon · <span lang="en">summer 2026 · solo</span><span lang="fr">été 2026 · en solo</span></p>
             </div>
@@ -1004,8 +1004,8 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
     <div class="case-top">
       <a class="back" href="#work"><span lang="en">← All work</span><span lang="fr">← Tous les projets</span></a>
       <h1 class="case-title"><span lang="en">On-device AI NPC</span><span lang="fr">PNJ à IA embarquée</span></h1>
-      <p class="case-claim" lang="en">A character that runs entirely on a local machine, with its emotion wired directly into the renderer. Listening, thinking and speaking go through NVIDIA ACE; the emotion the model picks for each reply changes how the face is shaded.</p>
-      <p class="case-claim" lang="fr">Un personnage qui tourne entièrement en local, et dont l'émotion est branchée directement sur le rendu. L'écoute, la réflexion et la parole passent par NVIDIA ACE ; l'émotion que le modèle choisit pour chaque réponse change la façon dont le visage est ombré.</p>
+      <p class="case-claim" lang="en">A character you talk to, running entirely on a local machine. It listens, thinks and answers in voice through NVIDIA ACE. With each reply the model also picks an emotion, and that emotion is wired into the renderer: it changes the colour of the whole frame and the shadow shapes on the face.</p>
+      <p class="case-claim" lang="fr">Un personnage avec qui l'on parle, qui tourne entièrement en local. Il écoute, réfléchit et répond à voix haute via NVIDIA ACE. À chaque réponse, le modèle choisit aussi une émotion, et cette émotion est branchée sur le rendu : elle change la couleur de toute l'image et la forme des ombres sur le visage.</p>
       <dl class="facts">
         <div><dt><span lang="en">Context</span><span lang="fr">Contexte</span></dt><dd><span lang="en">Personal project, solo, summer 2026. Prototype.</span><span lang="fr">Projet personnel, en solo, été 2026. Prototype.</span></dd></div>
         <div><dt><span lang="en">Tools</span><span lang="fr">Outils</span></dt><dd><span lang="en">Unreal Engine 5.8; NVIDIA ACE (language model, TTS, ASR); MetaHuman via Live Link; Substrate Toon; ONNX / NNE</span><span lang="fr">Unreal Engine 5.8 ; NVIDIA ACE (modèle de langage, TTS, ASR) ; MetaHuman via Live Link ; Substrate Toon ; ONNX / NNE</span></dd></div>
@@ -1015,17 +1015,25 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
     </div>
     <div class="plate" style="margin-top: 28px">
       <img src="media/n-hero.jpg" srcset="media/n-hero-1280.jpg 1280w, media/n-hero.jpg 2560w" sizes="(min-width: 1600px) 1560px, 96vw" alt="The character in three-quarter view on a slate studio backdrop: MetaHuman hair strands, brown irises with highlights, toon shadows on the cheek and neck." loading="eager">
-      <div class="band"><span lang="en"><b>RUNS</b>entirely on-device</span><span lang="en"><b>EMOTION</b>picks the face-shadow shape</span><span lang="en"><b>DRAMA</b>sets how hard it is drawn</span><span lang="fr"><b>EXÉCUTION</b>entièrement en local</span><span lang="fr"><b>ÉMOTION</b>choisit la forme des ombres</span><span lang="fr"><b>DRAMA</b>règle la dureté du trait</span></div>
-    </div>
-
-    <div class="film">
-      <video controls preload="metadata" playsinline poster="media/n-exchange.jpg" src="media/npc-exchange.mp4"></video>
-      <p class="cap" lang="en">One real exchange, run locally, with its own sound. The model picks <i>happy</i> for its reply; the face-shadow plate switches, then the reply is spoken. Native 1080p30, 6 s, cut from a longer capture.</p>
-      <p class="cap" lang="fr">Un vrai échange, exécuté en local, avec son propre son. Le modèle choisit <i>happy</i> pour sa réponse ; la plaque d'ombre du visage change, puis la réponse est dite. 1080p30 natif, 6 s, extrait d'une capture plus longue.</p>
+      <div class="band"><span lang="en"><b>RUNS</b>entirely on-device</span><span lang="en"><b>TALKS</b>text or voice in, spoken reply out</span><span lang="en"><b>EMOTION</b>chosen by the model, drawn by the renderer</span><span lang="fr"><b>EXÉCUTION</b>entièrement en local</span><span lang="fr"><b>DIALOGUE</b>texte ou voix en entrée, réponse parlée</span><span lang="fr"><b>ÉMOTION</b>choisie par le modèle, dessinée par le rendu</span></div>
     </div>
 
     <div class="block">
-      <h2><span lang="en">Emotion picks the shadow shape</span><span lang="fr">L'émotion choisit la forme de l'ombre</span></h2>
+      <h2><span lang="en">The result: you talk to it, and its emotion changes the image</span><span lang="fr">Le résultat : on lui parle, et son émotion change l'image</span></h2>
+      <div class="film" style="margin-top: 0">
+        <video controls preload="metadata" playsinline poster="media/n-talk.jpg" src="media/npc-talk.mp4"></video>
+        <p class="cap" lang="en">One unbroken 59-second take, running locally, with its own sound. Four typed lines, four spoken answers. With every reply the model also returns an emotion tag, printed in magenta at the top left the moment it lands: happy, sad, angry, calm. Each tag changes the colour of the whole frame and the shadow shapes on the face. The first two emotions come from what is said; the last two messages only name an emotion, and the reply and its tag still come from the model. Captured in August 2026 in the development level, before the character had hair or a studio.</p>
+        <p class="cap" lang="fr">Une seule prise de 59 secondes, sans coupe, exécutée en local, avec son propre son. Quatre phrases tapées, quatre réponses parlées. Avec chaque réponse, le modèle renvoie aussi une étiquette d'émotion, affichée en magenta en haut à gauche dès qu'elle arrive : happy, sad, angry, calm. Chaque étiquette change la couleur de toute l'image et la forme des ombres sur le visage. Les deux premières émotions viennent de ce qui est dit ; les deux derniers messages se contentent de nommer une émotion, et la réponse comme son étiquette viennent toujours du modèle. Capture d'août 2026 dans le niveau de développement, avant que le personnage n'ait des cheveux ou un studio.</p>
+      </div>
+      <div class="film" style="max-width: 880px">
+        <video controls preload="metadata" playsinline poster="media/n-exchange.jpg" src="media/npc-exchange.mp4"></video>
+        <p class="cap" lang="en">The same system in the later studio look, chat panel hidden: the model picks <i>happy</i> for its reply, the face-shadow plate switches, then the reply is spoken. Native 1080p30, 6 s, cut from a longer capture.</p>
+        <p class="cap" lang="fr">Le même système dans le rendu studio, plus tardif, fenêtre de discussion masquée : le modèle choisit <i>happy</i> pour sa réponse, la plaque d'ombre du visage change, puis la réponse est dite. 1080p30 natif, 6 s, extrait d'une capture plus longue.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2><span lang="en">How the emotion reaches the face: it picks the shadow shape</span><span lang="fr">Comment l'émotion arrive au visage : elle choisit la forme de l'ombre</span></h2>
       <div class="series face tight">
         <figure><img src="media/n-face-calm.jpg" alt="Calm: a narrow shadow along the nose and under the jaw." loading="lazy"><figcaption>calm</figcaption></figure>
         <figure><img src="media/n-face-happy.jpg" alt="Happy: the shadow climbs over the cheek and around the eye." loading="lazy"><figcaption>happy</figcaption></figure>
