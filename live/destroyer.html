@@ -42,7 +42,7 @@
 </div>
 <script type="x-shader/x-glsl" id="glsl-geom">
 #version 300 es
-// Destroyer (fan art) — WebGL2. Shared head for the scene programs (geom / light / vol):
+// DESTROYER — procedural cut. Shared head for the scene programs (geom / light / vol):
 // uniforms, hashing + noise, SDF primitives, camera and reflection rays.
 // Each program is assembled from src/shaders/scene/*.glsl parts (see main.js).
 precision highp float;
@@ -821,7 +821,7 @@ void main() {
 </script>
 <script type="x-shader/x-glsl" id="glsl-light">
 #version 300 es
-// Destroyer (fan art) — WebGL2. Shared head for the scene programs (geom / light / vol):
+// DESTROYER — procedural cut. Shared head for the scene programs (geom / light / vol):
 // uniforms, hashing + noise, SDF primitives, camera and reflection rays.
 // Each program is assembled from src/shaders/scene/*.glsl parts (see main.js).
 precision highp float;
@@ -2508,7 +2508,7 @@ void main() {
 </script>
 <script type="x-shader/x-glsl" id="glsl-vol">
 #version 300 es
-// Destroyer (fan art) — WebGL2. Shared head for the scene programs (geom / light / vol):
+// DESTROYER — procedural cut. Shared head for the scene programs (geom / light / vol):
 // uniforms, hashing + noise, SDF primitives, camera and reflection rays.
 // Each program is assembled from src/shaders/scene/*.glsl parts (see main.js).
 precision highp float;
@@ -4179,18 +4179,12 @@ void main(){ vec2 p = vec2(float((gl_VertexID<<1)&2), float(gl_VertexID&2)); gl_
 })();
 </script>
 <script>
-// 导演旋钮 —— 留给你的创作决定。
-// firePalette(): 毁灭者炉火的两个基色。片中所有"热"的东西（甲缝辉光、炉心、光束、电弧、
-// 熔沟、火星、烧红的墙体和碎块）都由这两个颜色按温度混合得到，改这里等于换掉整部片子的火焰性格。
+// Shared fire colours for the armour, beam, arcs, molten channels and debris.
 (function () {
   'use strict';
   const DX = (window.DX = window.DX || {});
 
-  // TODO(你): 定这两个颜色，然后刷新页面看实时效果，满意后重新出片（见 README 的"出片"一节）。
-  //   ember = 低温端（暗红 → 橙）；white = 高温端（白炽时的色偏）。线性 RGB，分量 0..1。
-  //   取舍：ember 越饱和，熔沟和甲缝越"像岩浆"；white 越接近纯白，光束核心越刺眼但越没性格。
-  //   例：电浆蓝  ember [0.10, 0.32, 1.00]  white [0.62, 0.82, 1.00]
-  //       毒火绿  ember [0.18, 0.95, 0.10]  white [0.78, 1.00, 0.62]
+  // Linear RGB endpoints for embers and white-hot highlights. Refresh after adjusting.
   DX.firePalette = function () {
     return { ember: [1.0, 0.24, 0.035], white: [0.9, 0.75, 0.5] };
   };
@@ -5272,7 +5266,7 @@ void main(){ vec2 p = vec2(float((gl_VertexID<<1)&2), float(gl_VertexID&2)); gl_
     g.font = `300 ${Math.round(21 * s)}px "Microsoft YaHei UI Light", "Microsoft YaHei UI", "Segoe UI", sans-serif`;
     if ('letterSpacing' in g) g.letterSpacing = `${Math.round(5 * s)}px`;
     g.fillStyle = 'rgba(245, 232, 208, 0.80)';
-    g.fillText('毁灭者 · 程序化重制  —  0 素材 · 0 DCC · 纯着色器光线步进', 100 * s, h - 104 * s);
+    g.fillText('A world drawn in distance fields and scored in code.', 100 * s, h - 104 * s);
     gl.bindTexture(gl.TEXTURE_2D, overlayTex);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, cv);
@@ -5624,7 +5618,7 @@ void main(){ vec2 p = vec2(float((gl_VertexID<<1)&2), float(gl_VertexID&2)); gl_
       if (window.parent !== window) window.parent.postMessage('destroyer-render-ready','*');
     } catch (e) {
       DX.error = String(e.message || e);
-      hud(DX.error); 
+      hud(DX.error);
       if (window.parent !== window) window.parent.postMessage('destroyer-render-failed','*');
       console.error(DX.error);
     }
