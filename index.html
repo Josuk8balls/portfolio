@@ -955,7 +955,7 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
         <figure><img src="media/n-face-sad.jpg" alt="Sad: a broad shadow down the side of the face and across the neck." loading="lazy"><figcaption>sad</figcaption></figure>
         <figure><img src="media/n-face-angry.jpg" alt="Angry: harder, blockier shadow shapes across the face." loading="lazy"><figcaption>angry</figcaption></figure>
       </div>
-      <p class="cap">Same camera, same key light, same character, same neutral expression. Each emotion swaps the face-shadow plate in Substrate Toon, a signed-distance texture: calm uses the neutral plate; happy, sad and angry each have their own. The full-screen emotion grade is switched off so the face can be read. With a single key light the shape shows only on the shadow side of the face.</p>
+      <p class="cap">Same camera, same key light, same character, same neutral expression. Each emotion swaps the face-shadow plate in Substrate Toon, a signed-distance texture: calm uses the neutral plate; happy, sad and angry each have their own. The full-screen emotion grade is switched off so the face can be read. With a single key light the shape shows only on the shadow side of the face, and the happy plate does not read as happy on screen: its thin, symmetric cues land on the lit side or wash out, so the cheek reads as a blotch.</p>
     </div>
 
     <div class="film">
@@ -1024,7 +1024,7 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
           </ul></dd>
         <dt>Agents</dt><dd>Drove the editor through MCP for materials, the level, cameras, screenshots and imports; training export and tool implementation. For these captures: a separate studio level and project-local eye and face materials that sample the original iris and sclera textures; vendor assets untouched.</dd>
         <dt>Third party</dt><dd>MetaHuman (Epic Games), including its hair strands; NVIDIA ACE; ONNX / NNE and local models. The private style-reference set is not distributed.</dd>
-        <dt>Limits</dt><dd>Prototype. “On-device” does not mean that every component runs on the GPU. At high drama the nose bridge, cheeks and mouth corners turn into hard-edged colour blocks; the lips are soft in close-up; only the studio camera positions shown here have been checked. With a single key light, the emotion's shadow shape shows only on the shadow side of the face.</dd>
+        <dt>Limits</dt><dd>Prototype. “On-device” does not mean that every component runs on the GPU. At high drama the nose bridge, cheeks and mouth corners turn into hard-edged colour blocks; the lips are soft in close-up; only the studio camera positions shown here have been checked. With a single key light, the emotion's shadow shape shows only on the shadow side of the face. The happy plate does not read as happy; a fill light was tried and made the four plates indistinguishable from each other.</dd>
       </dl>
     </div>
     <nav class="next" aria-label="Projects"><a href="#house"><span lang="en">Previous: Procedural House</span><span lang="fr">Précédent : Procedural House</span></a><a href="#more"><span lang="en">More projects</span><span lang="fr">Autres projets</span></a></nav>
