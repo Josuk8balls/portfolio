@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GAO Haihan</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="GAO Haihan — Technical Artist — Real-time 3D · Procedural Tools · AI Agent Loop Engineering">
-<!-- share card: the site address is the live one until the user picks a domain; change these three URLs with it -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="GAO Haihan — Technical Artist">
 <meta property="og:description" content="Real-time 3D · Procedural Tools · AI Agent Loop Engineering. Systems that make images.">
@@ -16,13 +14,10 @@
 <meta property="og:image:height" content="720">
 <meta property="og:image:alt" content="The Destroyer armour strides toward a low camera across a tiled courtyard, rendered entirely in a WebGL2 shader.">
 <meta name="twitter:card" content="summary_large_image">
-<!-- favicon: one yellow readout bar on the plate colour -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e0f11'/%3E%3Crect x='6' y='21' width='20' height='5' fill='%23f9d85a'/%3E%3C/svg%3E">
 <style>@font-face{font-family:"Instrument Sans";src:url(fonts/InstrumentSans-Regular.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Instrument Sans";src:url(fonts/InstrumentSans-Bold.ttf) format("truetype");font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:"Instrument Sans";src:url(fonts/InstrumentSans-Italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:"IBM Plex Mono";src:url(fonts/IBMPlexMono-Regular.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"IBM Plex Mono";src:url(fonts/IBMPlexMono-Bold.ttf) format("truetype");font-weight:600;font-style:normal;font-display:swap}</style>
 <style>
-/* Layout: an image catalogue. Work is shown as full-width plates; each plate carries a telemetry band
-   quoted from the Procedural House demo (yellow labels, the spline's colour). Text sits in narrow
-   columns under the plates. Nothing else on the page is coloured. */
+
 :root {
   --paper: #ffffff;
   --ink: #000000;
@@ -31,7 +26,7 @@
   --well: #f3f4f4;
   --band: rgba(14, 15, 17, .76);
   --band-ink: #eeeeea;
-  --path: #f9d85a;              /* the spline colour in curve_house_demo.mp4 */
+  --path: #f9d85a;              
   --focus: #1a5cff;
   --sans: "Instrument Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -56,11 +51,11 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 h1, h2, h3, h4 { margin: 0; font-weight: 700; text-wrap: balance; }
 p { margin: 0; }
-body [lang="fr"] { display: none; }   /* body-scoped: <html lang="fr"> must never match */
+body [lang="fr"] { display: none; }   
 :root[data-lang="fr"] [lang="fr"] { display: revert; }
 :root[data-lang="fr"] [lang="en"] { display: none; }
 
-/* ---------- header ---------- */
+
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
 .top {
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper);
@@ -75,9 +70,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .lang button { font: inherit; background: none; border: 1px solid transparent; color: var(--ink-2); padding: 6px 7px; cursor: pointer; border-radius: 2px; }
 .lang button[aria-pressed="true"] { color: var(--ink); border-color: var(--rule); }
 
-/* ---------- hero ---------- */
+
 .hero { padding-block: clamp(40px, 7vw, 96px) clamp(28px, 4vw, 48px); display: grid; gap: 22px; }
-.name { font-size: clamp(54px, 10.5vw, 168px); line-height: .86; letter-spacing: -.045em; font-weight: 700; margin-left: -.04em; }
+.name { font-size: clamp(54px, 10.5vw, 168px); line-height: .86; letter-spacing: -.03em; word-spacing: .1em; font-weight: 700; margin-left: -.04em; }
 .headline { font-size: clamp(21px, 2.3vw, 32px); line-height: 1.2; font-weight: 400; letter-spacing: -.01em; max-width: 42ch; }
 .nb { white-space: nowrap; }
 .headline { text-wrap: balance; }
@@ -85,8 +80,19 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (max-width: 720px) { .top { position: static; } [id] { scroll-margin-top: 16px; } }
 .thesis { font-size: clamp(18px, 1.5vw, 21px); color: var(--ink); max-width: 54ch; }
 .thesis b { font-weight: 700; }
-.avail { font-size: 15px; max-width: 70ch; padding-top: 6px; }
 .actions { display: flex; gap: 12px 20px; align-items: center; flex-wrap: wrap; padding-top: 6px; }
+
+.reach { display: grid; gap: 6px; }
+.avail { font-size: 14px; color: var(--ink-2); max-width: 80ch; }
+.hero > * { min-width: 0; }
+.hero > .plate { margin-top: clamp(8px, 2vw, 24px); }
+@media (max-width: 720px) {
+  .top .wrap { gap: 6px 16px; min-height: 0; padding-block: 10px 8px; }
+  .top nav { order: 3; flex-basis: 100%; flex-wrap: nowrap; gap: 18px; font-size: 14px; }
+  .hero { padding-block: 24px 8px; gap: 16px; }
+  .hero .name { order: 1; } .hero .headline { order: 2; } .hero > .plate { order: 3; margin-top: 4px; }
+  .hero .thesis { order: 4; } .hero .actions { order: 5; } .hero .reach { order: 6; }
+}
 .btn {
   display: inline-flex; align-items: center; gap: 10px; font: 600 15px/1 var(--sans);
   padding: 13px 18px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
@@ -98,7 +104,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .mail .addr { user-select: all; }
 .mail button { font: 600 12px/1 var(--sans); background: none; border: 0; padding: 4px 0; color: var(--ink-2); cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
 
-/* ---------- plates ---------- */
+
 .plate { position: relative; display: block; overflow: hidden; background: #0e0f11; text-decoration: none; color: inherit; }
 .plate img, .plate video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .plate.tall img { aspect-ratio: 16 / 8; }
@@ -118,7 +124,7 @@ a.plate:hover img { transform: scale(1.012); }
   .band span { white-space: normal; }
 }
 
-/* ---------- sections ---------- */
+
 section { padding-block: clamp(48px, 7vw, 104px); }
 .sec-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; border-top: 1px solid var(--ink); padding-top: 18px; margin-bottom: clamp(28px, 4vw, 56px); }
 .sec-head h2 { grid-column: 1 / span 5; font-size: clamp(26px, 2.6vw, 38px); letter-spacing: -.02em; line-height: 1.1; }
@@ -137,8 +143,7 @@ section { padding-block: clamp(48px, 7vw, 104px); }
   .work-text h3, .work-text .body, .work-text .go { grid-column: 1 / -1; justify-self: start; }
 }
 
-/* diagrams. On the page (.diagram) they use the page tokens; as a plate (.plate.diagram) they are dark
-   like every other plate, because a plate sits in a row of rendered images. */
+
 .diagram { color: var(--ink); --d-fill: var(--paper); --d-line: var(--ink); --d-t: var(--ink); --d-s: var(--ink-2); --d-me: var(--ink); --d-me-t: var(--paper); }
 .plate.diagram { background: #0e0f11; --d-fill: #17191c; --d-line: #c9ccd0; --d-t: #eeeeea; --d-s: #9ea2a7; --d-me: #eeeeea; --d-me-t: #0e0f11; }
 .diagram svg { display: block; width: 100%; height: auto; }
@@ -162,12 +167,14 @@ section { padding-block: clamp(48px, 7vw, 104px); }
 .scroll-x svg { min-width: 760px; }
 .plate.diagram .scroll-x svg, .plate.diagram svg { min-width: 0; }
 
-/* ---------- loop engineering ---------- */
+
 .diagram .d-arrow { fill: #e0b400; }
 .diagram text.d-k { fill: var(--d-t); font: 600 12.5px var(--mono); letter-spacing: .08em; }
 .diagram.loop text { font-size: 21px; }
 .diagram.loop text.d-s { font-size: 15px; }
 .diagram.loop text.d-k { font-size: 14px; }
+.diagram.pipe text { font-size: 26px; }
+.diagram.pipe text.d-s { font-size: 20px; }
 .rules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; margin-top: clamp(28px, 3vw, 40px); counter-reset: rule; }
 .rules h3 { grid-column: 1 / -1; font: 600 12.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 14px; }
 .rules p { border-top: 2px solid #e0b400; padding-top: 12px; font-size: 17px; line-height: 1.4; }
@@ -181,7 +188,7 @@ section { padding-block: clamp(48px, 7vw, 104px); }
 @media (max-width: 560px) { .evidence, .rules { grid-template-columns: 1fr; } }
 .pledge { margin-top: clamp(32px, 4vw, 48px); font-size: clamp(18px, 1.45vw, 21px); max-width: 52ch; }
 
-/* ---------- more work ---------- */
+
 .more { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(40px, 5vw, 72px) 24px; }
 .more > article { display: grid; gap: 14px; align-content: start; min-width: 0; }
 .more .wide { grid-column: 1 / -1; }
@@ -189,7 +196,7 @@ section { padding-block: clamp(48px, 7vw, 104px); }
 .more h3 { font-size: 24px; letter-spacing: -.015em; padding-top: 6px; }
 .more .claim { font-size: 17px; }
 @media (max-width: 1100px) { .more .half { grid-column: 1 / -1; } }
-/* a wide entry: media on the left (7 cols), its text in ONE column on the right (5 cols) */
+
 .more .wide .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px 24px; align-items: start; }
 .more .wide .split > .media { grid-column: 1 / span 7; min-width: 0; }
 .more .wide .split > .body { grid-column: 9 / span 4; display: grid; gap: 12px; align-content: start; min-width: 0; }
@@ -201,13 +208,21 @@ section { padding-block: clamp(48px, 7vw, 104px); }
 @media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }
 .more .plate.diagram.aies text { font-size: 27px; }
 .more .plate.diagram.aies text.d-s { font-size: 19px; }
+.finding { margin-top: 22px; border-left: 2px solid #e0b400; padding: 2px 0 2px 18px; max-width: 80ch; display: grid; gap: 6px; }
+.finding h3 { font: 600 12.5px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.finding p { font-size: 16px; line-height: 1.5; }
+.still { margin: 12px 0 0; }
+.still img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0e0f11; }
+.still figcaption { font: 400 12.5px/1.35 var(--mono); color: var(--ink-2); margin-top: 6px; }
+code { font: 400 .92em var(--mono); }
+.live .wait { font-size: 14px; color: var(--ink); max-width: 64ch; }
 .links { display: flex; gap: 8px 20px; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
 
 details.credits { font-size: 14px; border-top: 1px solid var(--rule); padding-top: 10px; }
 details.credits summary { cursor: pointer; color: var(--ink-2); font-weight: 600; }
 details.credits[open] summary { margin-bottom: 8px; }
 
-/* ---------- earlier ---------- */
+
 .earlier { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .earlier a { text-decoration: none; display: grid; gap: 10px; align-content: start; }
 .earlier img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; background: #0e0f11; }
@@ -216,7 +231,7 @@ details.credits[open] summary { margin-bottom: 8px; }
 .earlier a:hover h3 { text-decoration: underline; }
 @media (max-width: 860px) { .earlier { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* ---------- about ---------- */
+
 .about { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
 .about dl { grid-column: 1 / span 7; margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 12px 32px; }
 .about dt { color: var(--ink-2); font-size: 14px; padding-top: 2px; }
@@ -227,11 +242,11 @@ details.credits[open] summary { margin-bottom: 8px; }
 footer { border-top: 1px solid var(--rule); padding-block: 28px 48px; font-size: 13.5px; color: var(--ink-2); }
 footer .wrap { display: flex; gap: 12px 32px; flex-wrap: wrap; justify-content: space-between; }
 
-/* ---------- case pages ---------- */
+
 .case-top { padding-block: clamp(28px, 4vw, 56px) 24px; display: grid; gap: 18px; }
 .back { font-size: 14px; font-weight: 600; text-decoration: none; color: var(--ink-2); }
 .back:hover { color: var(--ink); text-decoration: underline; }
-.case-title { font-size: clamp(44px, 7vw, 112px); line-height: .92; letter-spacing: -.04em; }
+.case-title { font-size: clamp(44px, 7vw, 112px); line-height: .92; letter-spacing: -.035em; word-spacing: .08em; }
 .case-claim { font-size: clamp(20px, 1.8vw, 26px); line-height: 1.38; max-width: 44ch; }
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 24px; margin: 8px 0 0; padding-top: 18px; border-top: 1px solid var(--rule); }
 .facts div { min-width: 0; }
@@ -275,7 +290,7 @@ footer .wrap { display: flex; gap: 12px 32px; flex-wrap: wrap; justify-content: 
 .gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0e0f11; }
 .gallery figcaption { font-size: 13px; color: var(--ink-2); margin-top: 6px; }
 @media (max-width: 720px) { .gallery .g2, .gallery .g3 { grid-column: 1 / -1; } }
-/* same-camera series: the frames must sit side by side to be compared */
+
 .series { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 10px; }
 .series figure { margin: 0; min-width: 0; }
 .series img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0e0f11; }
@@ -294,7 +309,7 @@ footer .wrap { display: flex; gap: 12px 32px; flex-wrap: wrap; justify-content: 
 
 .next { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-top: 1px solid var(--rule); margin-top: clamp(56px, 7vw, 96px); padding-block: 22px 8px; font-weight: 600; }
 
-/* ---------- reel dialog ---------- */
+
 dialog.reel { border: 0; padding: 0; background: #000; width: min(1280px, 94vw); max-width: 94vw; }
 dialog.reel::backdrop { background: rgba(0, 0, 0, .82); }
 dialog.reel video { width: 100%; aspect-ratio: 16 / 9; }
@@ -302,7 +317,7 @@ dialog.reel .bar { display: flex; justify-content: space-between; align-items: c
 dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; border: 1px solid #555; padding: 6px 10px; cursor: pointer; }
 
 .view[hidden] { display: none !important; }
-/* diagrams turn into a plain list on phones, where SVG text would be unreadably small */
+
 .d-list { display: none; margin: 0; padding: 18px 20px 18px 2.2em; font-size: 15px; line-height: 1.5; }
 .plate.diagram .d-list { color: #eeeeea; }
 .d-list li + li { margin-top: 6px; }
@@ -335,32 +350,32 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
   </div>
 </header>
 
-<!-- ================================================================ HOME -->
 <main class="view" data-view="home" id="top">
   <div class="wrap">
     <div class="hero">
       <h1 class="name">GAO Haihan</h1>
       <p class="headline"><span lang="en"><span class="nb">Technical Artist —</span> <span class="nb">Real-time 3D ·</span> <span class="nb">Procedural Tools ·</span> <span class="nb">AI Agent Loop Engineering</span></span><span lang="fr"><span class="nb">Technical Artist —</span> <span class="nb">3D temps réel ·</span> <span class="nb">outils procéduraux ·</span> <span class="nb">AI agent loop engineering</span></span></p>
       <p class="thesis"><span lang="en"><b>Systems that make images.</b> AI-native, not AI-assisted: I engineer the loop — brief, build, measure, accept — and AI agents run it end to end.</span><span lang="fr"><b>Des systèmes qui fabriquent des images.</b> Approche AI-native, pas assistée par IA : je conçois la boucle — brief, construction, mesure, validation — et des agents IA l'exécutent de bout en bout.</span></p>
-      <p class="avail"><span lang="en">5–6 month internship from February 2027 · Mon–Wed in company · Île-de-France or remote</span><span lang="fr">Stage de 5 à 6 mois à partir de février 2027 · lundi–mercredi en entreprise · Île-de-France ou télétravail</span></p>
       <div class="actions">
         <button class="btn" type="button" id="open-reel"><span lang="en">Watch the reel</span><span lang="fr">Voir la bande démo</span></button>
         <a class="btn ghost" href="cv/GAO_Haihan_CV_EN.pdf" target="_blank" rel="noopener" data-cv><span lang="en">CV (PDF)</span><span lang="fr">CV (PDF)</span></a>
+      </div>
+      <div class="reach">
         <span class="mail"><a class="addr" href="mailto:gao_haihan_leo@outlook.com">gao_haihan_leo@outlook.com</a><button type="button" id="copy-mail"><span lang="en">Copy</span><span lang="fr">Copier</span></button></span>
+        <p class="avail"><span lang="en"><span class="nb">5–6 month internship from February 2027 ·</span> <span class="nb">Mon–Wed in company ·</span> <span class="nb">Île-de-France or remote</span></span><span lang="fr"><span class="nb">Stage de 5 à 6 mois à partir de février 2027 ·</span> <span class="nb">lundi–mercredi en entreprise ·</span> <span class="nb">Île-de-France ou télétravail</span></span></p>
+      </div>
+
+      <div class="plate" aria-label="Reel excerpt">
+        <video id="hero-loop" src="media/hero-loop.mp4" poster="media/hero-loop.jpg" muted loop playsinline preload="metadata"></video>
+        <div class="band" aria-hidden="true">
+          <span lang="en"><b>NOW</b>Destroyer (fan art) and Procedural House</span>
+          <span lang="en"><b>FULL REEL</b>44 s, 2026 work only</span>
+          <span lang="fr"><b>EXTRAIT</b>Destroyer (fan art) et Procedural House</span>
+          <span lang="fr"><b>BANDE DÉMO</b>44 s, projets 2026 uniquement</span>
+        </div>
       </div>
     </div>
 
-    <div class="plate" aria-label="Reel excerpt">
-      <video id="hero-loop" src="media/hero-loop.mp4" poster="media/hero-loop.jpg" muted loop playsinline preload="metadata"></video>
-      <div class="band" aria-hidden="true">
-        <span lang="en"><b>NOW</b>Destroyer (fan art) and Procedural House</span>
-        <span lang="en"><b>FULL REEL</b>44 s, 2026 work only</span>
-        <span lang="fr"><b>EXTRAIT</b>Destroyer (fan art) et Procedural House</span>
-        <span lang="fr"><b>BANDE DÉMO</b>44 s, projets 2026 uniquement</span>
-      </div>
-    </div>
-
-    <!-- ---------------------------------------------------------- selected work -->
     <section id="work" aria-labelledby="work-h">
       <div class="sec-head">
         <h2 id="work-h"><span lang="en">Work</span><span lang="fr">Projets</span></h2>
@@ -383,8 +398,8 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
           <div class="work-text">
             <h3>Destroyer (fan art)</h3>
             <div class="body">
-              <p class="first"><span lang="en">Fan art of the Destroyer armour from Marvel's film Thor (2011). Non-commercial.</span><span lang="fr">Fan art de l'armure du Destroyer dans le film Thor de Marvel (2011). Non commercial.</span></p>
-              <p class="claim"><span lang="en">A 34-second film in which every pixel is ray-marched in a WebGL2 fragment shader and every sound is synthesised in WebAudio. No models, no textures, no audio samples. Before it, a Houdini-built armour destroyed in Unreal.</span><span lang="fr">Un film de 34 secondes dont chaque pixel est calculé par ray marching dans un fragment shader WebGL2, et chaque son synthétisé en WebAudio. Aucun modèle, aucune texture, aucun échantillon audio. Avant cela, une armure construite sous Houdini et détruite dans Unreal.</span></p>
+              <p class="claim"><span lang="en">A 34-second film in which every pixel is ray-marched in a WebGL2 fragment shader and every sound is synthesised in WebAudio. No models, no textures, no audio samples. Before it, a Houdini-built armour destroyed in Unreal.</span><span lang="fr">Un film de 34 secondes dont chaque pixel est calculé par ray marching dans un fragment shader WebGL2, et chaque son synthétisé en WebAudio. Aucun modèle, aucune texture, aucun échantillon audio. Avant lui, une armure construite sous Houdini et détruite dans Unreal.</span></p>
+              <p class="first"><span lang="en">Fan art of the Destroyer armour from Marvel's film Thor (2011). Non-commercial.</span><span lang="fr">Fan art de l'armure du Destroyer, tirée du film Thor de Marvel (2011). Non commercial.</span></p>
               <p class="meta">WebGL2, Houdini 22, Unreal Engine 5.8 · <span lang="en">September 2026 · solo</span><span lang="fr">septembre 2026 · en solo</span></p>
             </div>
             <a class="go" href="#destroyer"><span lang="en">Open project</span><span lang="fr">Voir le projet</span></a>
@@ -406,8 +421,8 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
           <div class="work-text">
             <h3>Procedural House</h3>
             <div class="body">
+              <p class="claim"><span lang="en">One spline is the only input. A PCG shape grammar inside Unreal rebuilds the whole house from it. Before that, a three-tier house generator in Houdini.</span><span lang="fr">Une seule spline en entrée : une grammaire de formes PCG, dans Unreal, en reconstruit toute la maison. En amont, un générateur de maisons à trois niveaux sous Houdini.</span></p>
               <p class="first"><span lang="en">Course project: “Procedural Modeling in Houdini”, taught by Antonis Fort at GOBELINS, built from his starter file.</span><span lang="fr">Projet de cours : « Procedural Modeling in Houdini », enseigné par Antonis Fort à GOBELINS Paris, à partir de son fichier de départ.</span></p>
-              <p class="claim"><span lang="en">One spline is the only input. A PCG shape grammar inside Unreal rebuilds the whole house from it. Before that, a three-tier house generator in Houdini.</span><span lang="fr">Une seule spline en entrée. Une grammaire de formes PCG, dans Unreal, reconstruit toute la maison à partir d'elle. Avant cela, un générateur de maisons à trois niveaux sous Houdini.</span></p>
               <p class="meta">Houdini 22, UE 5.8.4, UE 5.9 Preview · <span lang="en">November 2026 · solo</span><span lang="fr">novembre 2026 · en solo</span></p>
             </div>
             <a class="go" href="#house"><span lang="en">Open project</span><span lang="fr">Voir le projet</span></a>
@@ -427,10 +442,10 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
             </div>
           </a>
           <div class="work-text">
-            <h3><span lang="en">On-device AI NPC</span><span lang="fr">AI NPC on-device</span></h3>
+            <h3><span lang="en">On-device AI NPC</span><span lang="fr">PNJ à IA embarquée</span></h3>
             <div class="body">
+              <p class="claim"><span lang="en">A character that runs entirely on a local machine, with its emotion wired directly into the renderer. Switch the emotion and the shadow shapes on the face change with it.</span><span lang="fr">Un personnage IA qui tourne entièrement en local, et dont l'émotion est branchée directement sur le rendu. Quand l'émotion change, la forme des ombres sur le visage change avec elle.</span></p>
               <p class="first"><span lang="en">Personal project. Prototype.</span><span lang="fr">Projet personnel. Prototype.</span></p>
-              <p class="claim"><span lang="en">A character that runs entirely on a local machine, with its emotion wired directly into the renderer. Switch the emotion and the shadow shapes on the face change with it.</span><span lang="fr">Un personnage IA exécuté entièrement en local, dont l'émotion pilote directement le rendu. Quand l'émotion change, la forme des ombres sur le visage change avec elle.</span></p>
               <p class="meta">Unreal Engine 5.8, NVIDIA ACE, MetaHuman, Substrate Toon · <span lang="en">summer 2026 · solo</span><span lang="fr">été 2026 · en solo</span></p>
             </div>
             <a class="go" href="#npc"><span lang="en">Open project</span><span lang="fr">Voir le projet</span></a>
@@ -439,11 +454,10 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
       </div>
     </section>
 
-    <!-- ---------------------------------------------------------- loop engineering -->
     <section id="method" aria-labelledby="method-h">
       <div class="sec-head">
         <h2 id="method-h">AI agent loop engineering</h2>
-        <p><span lang="en">The loop is the work. I design it and I run it: what each agent is briefed with, which rules every build must keep, how each result is measured, and what passes. Inside it, AI agents write the networks, shaders, scripts and captures, end to end. Every 2026 project on this site was built in this loop; the Procedural House project documentation records its run step by step.</span><span lang="fr">La boucle est le cœur du métier. Je la conçois et je la pilote : le brief de chaque agent, les règles que chaque construction doit tenir, la façon dont chaque résultat est mesuré, et ce qui est validé. À l'intérieur, des agents IA écrivent les réseaux, les shaders, les scripts et les captures, de bout en bout. Chaque projet de 2026 présenté ici a été construit dans cette boucle ; le dossier Procedural House en consigne le déroulé étape par étape.</span></p>
+        <p><span lang="en">This is the discipline the whole site is about. I design the loop and I run it: what each agent is briefed with, which rules every build has to keep, how each result is measured, and what counts as passing. Inside it, AI agents write the networks, shaders, scripts and captures. Every 2026 project on this site was made in this loop; the Procedural House project documentation records one run of it, step by step.</span><span lang="fr">C'est la discipline au centre de tout ce site. Je conçois la boucle et je la pilote : le brief que reçoit chaque agent, les règles que chaque build doit tenir, la façon de mesurer chaque résultat, et ce qui est validé. À l'intérieur, des agents IA écrivent les réseaux, les shaders, les scripts et les captures. Chaque projet de 2026 présenté ici a été réalisé dans cette boucle ; le dossier Procedural House en documente un cycle complet, étape par étape.</span></p>
       </div>
 
       <div class="diagram loop has-list" aria-label="The loop">
@@ -462,7 +476,7 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
               <text class="d-k" x="60" y="26">THE LOOP · DESIGNED AND RUN BY ME</text>
               <text class="d-s" x="800" y="392" text-anchor="middle">not accepted: back to the brief, next turn of the loop</text>
               <text x="86" y="126">1 · Brief</text><text class="d-s" x="86" y="160">direction, rules and key</text><text class="d-s" x="86" y="182">decisions, written down</text>
-              <text x="466" y="126">2 · Build</text><text class="d-s" x="466" y="160">an orchestrating agent splits</text><text class="d-s" x="466" y="182">the work; specialist agents:</text><text class="d-s" x="466" y="204">Houdini, Unreal, capture, docs</text>
+              <text x="466" y="126">2 · Build</text><text class="d-s" x="466" y="160">an orchestrating agent</text><text class="d-s" x="466" y="182">splits the work among</text><text class="d-s" x="466" y="204">specialist agents: Houdini,</text><text class="d-s" x="466" y="226">Unreal, capture, docs</text>
               <text x="846" y="126">3 · Measure</text><text class="d-s" x="846" y="160">measurements, visual checks,</text><text class="d-s" x="846" y="182">independent review</text>
               <text x="1226" y="126">4 · Accept</text><text class="d-s" x="1226" y="160">judged on the rendered result:</text><text class="d-s" x="1226" y="182">it passes, or it goes round again</text>
             </g>
@@ -494,7 +508,7 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
         <p><span lang="en">Every claim rests on a measurement.</span><span lang="fr">Toute affirmation repose sur une mesure.</span></p>
         <p><span lang="en">Milestone reviews stay independent.</span><span lang="fr">Les revues d'étape restent indépendantes.</span></p>
         <p><span lang="en">Every step can be resumed from its records.</span><span lang="fr">Chaque étape peut être reprise à partir de ses traces.</span></p>
-        <p><span lang="en">Assets that belong elsewhere are never overwritten.</span><span lang="fr">Les assets qui appartiennent à d'autres ne sont jamais écrasés.</span></p>
+        <p><span lang="en">Assets that belong elsewhere are never overwritten.</span><span lang="fr">Un asset qui appartient à un autre projet n'est jamais écrasé.</span></p>
       </div>
 
       <div class="evidence">
@@ -503,8 +517,8 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
           <p><span lang="en">The project documentation records its own loop: one orchestrating agent coordinating four sub-agents, 691 captured states with 0 warnings, and 28 Houdini interface captures with the HIP file left byte-identical.</span><span lang="fr">Le dossier documente sa propre boucle : un agent orchestrateur qui coordonne quatre sous-agents, 691 états capturés avec 0 avertissement, et 28 captures de l'interface Houdini sans modifier un seul octet du fichier HIP.</span></p>
         </article>
         <article>
-          <h3><span lang="en">UE 5.9 Preview tool survey</span><span lang="fr">Relevé des outils UE 5.9 Preview</span></h3>
-          <p><span lang="en">A written survey of the editor's MCP tools in UE 5.9 Preview: 317 tools, 450 calls.</span><span lang="fr">Un relevé écrit des outils MCP de l'éditeur dans UE 5.9 Preview : 317 outils, 450 appels.</span></p>
+          <h3><span lang="en">UE 5.9 Preview, surveyed</span><span lang="fr">UE 5.9 Preview, passé au crible</span></h3>
+          <p><span lang="en">A first pass over the agent tooling of Unreal Engine 5.9 Preview, from 11 November 2026: 119 toolsets and 1,968 tools catalogued; 450 live calls across 317 tools, 403 of them successful; a headless <code>-AgentMode</code> run from the command line; Claude Code and Codex both connected to the editor's Assistant panel through ACP.</span><span lang="fr">Un premier passage sur l'outillage pour agents d'Unreal Engine 5.9 Preview, à partir du 11 novembre 2026 : 119 ensembles d'outils et 1 968 outils recensés ; 450 appels réels sur 317 outils, dont 403 réussis ; une exécution headless <code>-AgentMode</code> en ligne de commande ; Claude Code et Codex tous deux connectés au panneau Assistant de l'éditeur via ACP.</span></p>
         </article>
         <article>
           <h3>AIEsport</h3>
@@ -512,20 +526,19 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
         </article>
         <article>
           <h3>AgentTerminal</h3>
-          <p><span lang="en">My own Unreal Editor plugin: a real terminal docked inside the editor, so command-line agents and scripts run next to the viewport.</span><span lang="fr">Mon propre plugin pour l'éditeur Unreal : un vrai terminal intégré à l'éditeur, pour faire tourner agents en ligne de commande et scripts à côté du viewport.</span></p>
+          <p><span lang="en">My own Unreal Editor plugin: a real ConPTY terminal docked inside the editor, for driving command-line agents such as Claude Code next to the viewport.</span><span lang="fr">Mon propre plugin pour l'éditeur Unreal : un vrai terminal ConPTY intégré à l'éditeur, pour piloter des agents en ligne de commande, comme Claude Code, à côté du viewport.</span></p>
         </article>
         <article>
           <h3><span lang="en">A project stopped on audit</span><span lang="fr">Un projet arrêté sur audit</span></h3>
-          <p><span lang="en">One agent-run research project was audited and stopped: its claims of novelty did not hold up, and real time was out of reach. The reasons are on record.</span><span lang="fr">Un projet de recherche mené par des agents a été audité puis arrêté : ses revendications de nouveauté ne tenaient pas, et le temps réel était hors de portée. Les raisons sont consignées par écrit.</span></p>
+          <p><span lang="en">An agent-run research project passed all its tests, but an audit found that its claims of novelty did not hold up and that real time was out of reach. I stopped it the same day and had the reasons written into a legacy record.</span><span lang="fr">Un projet de recherche mené par des agents passait tous ses tests, mais un audit a montré que ses revendications de nouveauté ne tenaient pas et que le temps réel restait hors de portée. Je l'ai arrêté le jour même et j'en ai fait consigner les raisons par écrit.</span></p>
         </article>
         <article>
           <h3><span lang="en">Four lines, every time</span><span lang="fr">Quatre lignes, à chaque fois</span></h3>
-          <p class="pledge"><span lang="en">Every 2026 project here ends with the same four lines: what I did, what the agents did, what came from third parties, and its status and limits.</span><span lang="fr">Chaque projet de 2026 se termine par les mêmes quatre lignes : ce que j'ai fait, ce que les agents ont fait, ce qui vient de tiers, et son état et ses limites.</span></p>
+          <p class="pledge"><span lang="en">Every 2026 project here closes with the same four lines: what I decided, what the agents built, what came from third parties, and its status and limits.</span><span lang="fr">Chaque projet de 2026 se referme sur les mêmes quatre lignes : ce que j'ai décidé, ce que les agents ont construit, ce qui vient de tiers, et son état et ses limites.</span></p>
         </article>
       </div>
     </section>
 
-    <!-- ---------------------------------------------------------- more work -->
     <section id="more" aria-labelledby="more-h">
       <div class="sec-head">
         <h2 id="more-h"><span lang="en">More projects</span><span lang="fr">Autres projets</span></h2>
@@ -546,16 +559,16 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
           <div class="work-text">
             <h3>ULTRACODE</h3>
             <div class="body">
-              <p class="first"><span lang="en">GOBELINS AGATA year-one final project, juried June 2026. Solo.</span><span lang="fr">Projet de fin de première année, GOBELINS AGATA, jury de juin 2026. En solo.</span></p>
-              <p class="claim"><span lang="en">A real-time game in which you command a fleet of AI agents with four verbs: dispatch, steer, converge, recall. Right: the point-matrix face, a material driven by my own Live Link Face performance.</span><span lang="fr">Un jeu en temps réel où l'on commande une flotte d'agents IA avec quatre verbes : dispatch, steer, converge, recall. À droite : le visage en matrice de points, un matériau piloté par ma propre performance Live Link Face.</span></p>
+                            <p class="claim"><span lang="en">A real-time game in which you command a fleet of AI agents with four verbs: dispatch, steer, converge, recall. Right: the point-matrix face, a material driven by my own Live Link Face performance.</span><span lang="fr">Un jeu en temps réel où l'on commande une flotte d'agents IA avec quatre verbes : dispatch, steer, converge, recall. À droite : le visage en matrice de points, un matériau animé par ma propre performance Live Link Face.</span></p>
+              <p class="first"><span lang="en">GOBELINS AGATA year-one final project, juried June 2026. Solo.</span><span lang="fr">Projet de fin de première année, GOBELINS AGATA, présenté au jury en juin 2026. En solo.</span></p>
               <p class="meta">Unreal Engine 5.8, C++, MassEntity, Gaussian splatting · <span lang="en">June 2026</span><span lang="fr">juin 2026</span></p>
               <div class="links"><a href="https://www.artstation.com/artwork/41XldW" target="_blank" rel="noopener"><span lang="en">ArtStation: the game</span><span lang="fr">ArtStation : le jeu</span></a><a href="https://www.artstation.com/artwork/Rqn56v" target="_blank" rel="noopener"><span lang="en">ArtStation: 3DGS and point-matrix face</span><span lang="fr">ArtStation : 3DGS et visage en points</span></a></div>
               <details class="credits"><summary><span lang="en">Credits</span><span lang="fr">Crédits</span></summary>
                 <dl class="credit-block">
-                  <dt><span lang="en">Me</span><span lang="fr">Mon rôle</span></dt><dd><span lang="en">I engineered the loop and made its calls. I locked the art direction to a pure terminal, data-driven look, then decided to rebuild the game as the orchestration world itself: the player never enters the field, agents are non-human data entities that fan out into sub-teams, a level is a workflow graph, and the camera is a constrained orbital view. I set the rule that nothing on screen counts as done until I have signed it off by eye. For the point-matrix face: when Niagara turned out to be blind to blendshapes, I had the dots made as a material riding the real deforming face, chose the amber and the dot density, and built the head rig and the 32-second entry sequence myself; the performance is my own Live Link Face capture.</span><span lang="fr">J'ai conçu la boucle et pris ses décisions. J'ai fixé la direction artistique sur un look de terminal pur, piloté par les données, puis décidé de refaire le jeu comme le monde d'orchestration lui-même : le joueur n'entre jamais sur le terrain, les agents sont des entités de données non humaines qui se divisent en sous-équipes, un niveau est un graphe de workflow, et la caméra est une vue orbitale contrainte. J'ai posé la règle que rien à l'écran ne compte comme terminé tant que je ne l'ai pas validé à l'œil. Pour le visage en matrice de points : quand il s'est avéré que Niagara ne voit pas les blendshapes, j'ai fait réaliser les points sous forme de matériau posé sur le vrai visage qui se déforme, choisi l'ambre et la densité des points, et construit moi-même le rig de tête et la séquence d'entrée de 32 secondes ; la performance est ma propre capture Live Link Face.</span></dd>
+                  <dt><span lang="en">Me</span><span lang="fr">Mon rôle</span></dt><dd><span lang="en">Two decisions shaped the game. On 23 June I locked the art direction to a pure terminal, data-driven look; the next day I chose to rebuild the game as the orchestration world itself: the player never enters the field, agents are non-human data entities that fan out into sub-teams, a level is a workflow graph, the camera a constrained orbital view. One rule held throughout: nothing on screen counts as done until I have signed it off by eye. The point-matrix face started as a Niagara idea; when the agents found Niagara blind to blendshapes, I switched to a material riding the real deforming face and chose its amber and its dot density. The head rig, the 32-second entry sequence in Sequencer and the Live Link Face performance are my own hands-on work.</span><span lang="fr">Deux décisions ont façonné le jeu. Le 23 juin, j'ai fixé la direction artistique sur un look de terminal pur, piloté par les données ; le lendemain, j'ai choisi de refaire le jeu comme le monde d'orchestration lui-même : le joueur n'entre jamais sur le terrain, les agents sont des entités de données non humaines qui se divisent en sous-équipes, un niveau est un graphe de workflow, la caméra une vue orbitale contrainte. Une règle a tenu du début à la fin : rien à l'écran n'est terminé tant que je ne l'ai pas validé à l'œil. Le visage en matrice de points est parti d'une idée Niagara ; quand les agents ont constaté que Niagara ne voit pas les blendshapes, je suis passé à un matériau posé sur le vrai visage qui se déforme, et j'en ai choisi l'ambre et la densité des points. Le rig de tête, la séquence d'entrée de 32 secondes dans Sequencer et la performance Live Link Face sont mon propre travail, fait à la main.</span></dd>
                   <dt>Agents</dt><dd><span lang="en">Claude and Codex drove the editor through MCP; content and toolchain implementation; the two versions of the point-matrix face material, and the code that wires the entry sequence into the game.</span><span lang="fr">Claude et Codex ont piloté l'éditeur via MCP ; implémentation du contenu et de la chaîne d'outils ; les deux versions du matériau du visage en points, et le code qui branche la séquence d'entrée dans le jeu.</span></dd>
                   <dt><span lang="en">Third party</span><span lang="fr">Tiers</span></dt><dd><span lang="en">MetaHuman (Epic Games); PICOSplat; images generated with ComfyUI and Gemini; image-to-3D with Tripo and Hunyuan; trailer music generated with Suno.</span><span lang="fr">MetaHuman (Epic Games) ; PICOSplat ; images générées avec ComfyUI et Gemini ; image-to-3D avec Tripo et Hunyuan ; musique de la bande-annonce générée avec Suno.</span></dd>
-                  <dt><span lang="en">Limits</span><span lang="fr">Limites</span></dt><dd><span lang="en">The v1 slice is playable and verified; the orchestration world shown here is the version in production. The Light and Dark environments are procedural variants of one point cloud, not two captures. The scaled-up level is a test bed.</span><span lang="fr">La tranche v1 est jouable et vérifiée ; le monde d'orchestration montré ici est la version en production. Les environnements Light et Dark sont des variantes procédurales d'un même nuage de points, pas deux captures. Le niveau agrandi est un banc d'essai.</span></dd>
+                  <dt><span lang="en">Limits</span><span lang="fr">Limites</span></dt><dd><span lang="en">The v1 slice is playable and verified; the orchestration world shown here is the version in production. The Light and Dark environments are procedural variants of one point cloud, not two captures. The scaled-up level is a test bed.</span><span lang="fr">La première version jouable (v1) est vérifiée ; le monde d'orchestration montré ici est la version en cours de production. Les environnements Light et Dark sont des variantes procédurales d'un même nuage de points, pas deux captures. Le niveau agrandi est un banc d'essai.</span></dd>
                 </dl>
               </details>
             </div>
@@ -564,7 +577,8 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
 
         <article class="wide" id="aiesport">
           <div class="split">
-            <div class="media plate diagram has-list aies">
+            <div class="media">
+            <div class="plate diagram has-list aies">
               <div class="frame">
                 <svg viewBox="0 0 900 470" role="img" aria-label="Six agent seats around three games: scene, scheduler and director above; commentator and two players below.">
                   <path class="d-l" d="M150 96 L330 190 M450 96 L450 190 M750 96 L570 190 M150 374 L330 290 M450 374 L450 290 M750 374 L570 290"/>
@@ -591,14 +605,16 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
               <ol class="d-list"><li lang="en">Scene</li><li lang="en">Scheduler</li><li lang="en">Director</li><li lang="en">Commentator</li><li lang="en">Player 1</li><li lang="en">Player 2</li><li lang="fr">Scène</li><li lang="fr">Ordonnanceur</li><li lang="fr">Réalisateur</li><li lang="fr">Commentateur</li><li lang="fr">Joueur 1</li><li lang="fr">Joueur 2</li></ol>
               <div class="band"><span lang="en"><b>SEATS</b>6</span><span lang="en"><b>GAMES</b>3</span><span lang="fr"><b>POSTES</b>6</span><span lang="fr"><b>JEUX</b>3</span></div>
             </div>
+            <figure class="still"><img src="media/a-iron.jpg" alt="A low-poly green tank fires across a sand-coloured desert road, a tracer line crossing the frame." loading="lazy"><figcaption><span lang="en">IRON COMPASS: replay of a real archived match.</span><span lang="fr">IRON COMPASS : rediffusion d'un vrai match archivé.</span></figcaption></figure>
+            </div>
             <div class="body">
               <h3>AIEsport</h3>
+                            <p class="claim"><span lang="en">Six agent seats (scene, scheduler, director, commentator and two players) play three small games and broadcast them. A data-driven art pipeline moved 2,115 hard-coded art values into a content-hashed resource pack.</span><span lang="fr">Six postes d'agents (scène, ordonnanceur, réalisateur, commentateur et deux joueurs) jouent à trois petits jeux et en assurent la retransmission. Un pipeline artistique piloté par les données a sorti 2 115 valeurs graphiques du code pour les ranger dans un pack de ressources indexé par hash de contenu.</span></p>
               <p class="first"><span lang="en">Personal project, September–October 2026.</span><span lang="fr">Projet personnel, septembre–octobre 2026.</span></p>
-              <p class="claim"><span lang="en">Six agent seats (scene, scheduler, director, commentator and two players) play three small games and broadcast them. A data-driven art pipeline moved 2,115 hard-coded art values into a content-hashed resource pack.</span><span lang="fr">Six postes d'agents (scène, ordonnanceur, réalisateur, commentateur et deux joueurs) jouent à trois petits jeux et en assurent la retransmission. Un pipeline artistique piloté par les données a déplacé 2 115 valeurs graphiques codées en dur vers un pack de ressources indexé par hash de contenu.</span></p>
               <p class="meta">TypeScript, Vite, Express, MCP SDK, Phaser, Three.js</p>
               <details class="credits"><summary><span lang="en">Credits</span><span lang="fr">Crédits</span></summary>
                 <dl class="credit-block">
-                  <dt><span lang="en">Me</span><span lang="fr">Mon rôle</span></dt><dd><span lang="en">I engineered the loop and set its rules. The game had to be CLI-native: rules, state and referee sit on the server, and off-the-shelf agents take a seat through CLI or MCP. I turned two players into six seats, because AI esports is made to be watched. After one match I asked why the gunner played so badly; the review showed that the controller did the aiming and that the delay was in switching targets, 12.6 to 17.5 s from a kill to the next order. I asked for an art pipeline that people and agents can both hot-fix, signed off each stage, and playtested.</span><span lang="fr">J'ai conçu la boucle et fixé ses règles. Le jeu devait être nativement CLI : règles, état et arbitrage côté serveur, et des agents existants prennent place via la CLI ou MCP. J'ai fait passer deux joueurs à six postes, parce que l'e-sport d'IA est fait pour être regardé. Après un match, j'ai demandé pourquoi le tireur jouait si mal ; l'analyse a montré que le contrôleur visait à sa place et que le retard venait du changement de cible, 12,6 à 17,5 s entre une destruction et l'ordre suivant. J'ai demandé un pipeline artistique que les humains comme les agents peuvent corriger à chaud, validé chaque étape, et testé le jeu.</span></dd>
+                  <dt><span lang="en">Me</span><span lang="fr">Mon rôle</span></dt><dd><span lang="en">The starting constraint was mine: the game had to be CLI-native, with rules, state and referee on the server, so that off-the-shelf agents could take a seat through the CLI or MCP without any special training. I then grew two players into six seats, because AI esports exists to be watched. Playtesting a tank match, I asked why the gunner played so badly. The review that followed found that the controller did the aiming and that the lag was in picking the next target: 12.6 to 17.5 s between a kill and the next order. For the art I asked for a formula-driven pipeline that people and agents can both hot-fix, with the stages set before the steps, and signed off each stage.</span><span lang="fr">La contrainte de départ venait de moi : le jeu devait être nativement CLI, avec règles, état et arbitrage côté serveur, pour que des agents existants puissent prendre place via la CLI ou MCP sans entraînement particulier. J'ai ensuite fait passer deux joueurs à six postes, parce que l'e-sport d'IA existe pour être regardé. En testant un match de tanks, j'ai demandé pourquoi le tireur jouait si mal. L'analyse qui a suivi a montré que la visée était assurée par le contrôleur et que le retard venait du choix de la cible suivante : 12,6 à 17,5 s entre une destruction et l'ordre suivant. Pour les visuels, j'ai demandé un pipeline fondé sur des formules, que les humains comme les agents peuvent corriger à chaud, avec les étapes fixées avant le détail, et j'ai validé chaque étape.</span></dd>
                   <dt>Agents</dt><dd><span lang="en">Codex built the games and seats; Claude Code did review, the broadcast feed and the art pipeline.</span><span lang="fr">Codex a développé les jeux et les postes ; Claude Code a assuré la revue, le flux de diffusion et le pipeline artistique.</span></dd>
                   <dt><span lang="en">Third party</span><span lang="fr">Tiers</span></dt><dd><span lang="en">SKY DUEL and IRON COMPASS are original; SPACEWAR is a homage to Spacewar! (1962) with different mechanics.</span><span lang="fr">SKY DUEL et IRON COMPASS sont originaux ; SPACEWAR est un hommage à Spacewar! (1962), avec des mécaniques différentes.</span></dd>
                   <dt><span lang="en">Limits</span><span lang="fr">Limites</span></dt><dd><span lang="en">Paused at stage 4 of a 13-stage art pipeline. The commentary voice fix has not been re-checked in a real match. Visuals are low-poly and drawn in code. Interface and documents are in Chinese.</span><span lang="fr">En pause à l'étape 4 d'un pipeline artistique en 13 étapes. Le correctif de la voix du commentateur n'a pas été revérifié en match réel. Visuels low-poly dessinés par le code. Interface et documents en chinois.</span></dd>
@@ -616,13 +632,13 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
             </div>
             <div class="body">
               <h3>ZL-12 &amp; P-540</h3>
+                            <p class="claim"><span lang="en">Two engine visualisations with no imported assets. Geometry and sound are generated at runtime, editor scripts build the scenes, and screenshots are captured headless from the command line.</span><span lang="fr">Deux visualisations de moteurs sans aucun asset importé. La géométrie et le son sont générés à l'exécution, des scripts d'éditeur construisent les scènes, et les captures sont faites en headless, en ligne de commande.</span></p>
               <p class="first"><span lang="en">Personal project, Unity 6. ZL-12 is a fictional variable-cycle rotating detonation engine concept; P-540 is a 540-class flat-six teaching model.</span><span lang="fr">Projet personnel, Unity 6. ZL-12 est un concept fictif de moteur à détonation rotative à cycle variable ; P-540 est un modèle pédagogique de six cylindres à plat, classe 540.</span></p>
-              <p class="claim"><span lang="en">Two engine visualisations with no imported assets. Geometry and sound are generated at runtime, editor scripts build the scenes, and screenshots are captured headless from the command line.</span><span lang="fr">Deux visualisations de moteurs sans aucun asset importé. La géométrie et le son sont générés à l'exécution, des scripts d'éditeur construisent les scènes, et les captures sont faites en mode headless, en ligne de commande.</span></p>
               <p class="meta">Unity 6, C# · <span lang="en">summer 2026</span><span lang="fr">été 2026</span></p>
               <div class="links"><a href="https://www.artstation.com/artwork/QxngaZ" target="_blank" rel="noopener"><span lang="en">ArtStation: both engines</span><span lang="fr">ArtStation : les deux moteurs</span></a></div>
               <details class="credits"><summary><span lang="en">Credits</span><span lang="fr">Crédits</span></summary>
                 <dl class="credit-block">
-                  <dt><span lang="en">Me</span><span lang="fr">Mon rôle</span></dt><dd><span lang="en">I engineered the loop: set the rule of zero imported assets, so geometry and sound are generated at runtime; had it prototyped in web 3D first, then moved into Unity through the Unity CLI and Pipeline tools; accepted the result.</span><span lang="fr">J'ai conçu la boucle : posé la règle zéro asset importé, pour que géométrie et son soient générés à l'exécution ; fait prototyper d'abord en 3D web, puis passer le travail dans Unity via Unity CLI et Unity Pipeline ; validé le résultat.</span></dd>
+                  <dt><span lang="en">Me</span><span lang="fr">Mon rôle</span></dt><dd><span lang="en">I set the rule that nothing is imported, so geometry and sound are generated at runtime, and chose the route: a web-3D prototype first, then into Unity through the Unity CLI and Pipeline tools. I signed off the result.</span><span lang="fr">J'ai posé la règle : rien d'importé, la géométrie et le son sont générés à l'exécution. J'ai choisi le chemin : un prototype en 3D web d'abord, puis le passage dans Unity via Unity CLI et Unity Pipeline. J'ai validé le résultat.</span></dd>
                   <dt>Agents</dt><dd><span lang="en">Runtime geometry and tool implementation (Codex).</span><span lang="fr">Géométrie générée à l'exécution et implémentation des outils (Codex).</span></dd>
                   <dt><span lang="en">Third party</span><span lang="fr">Tiers</span></dt><dd><span lang="en">Unity 6; Unity CLI, Unity Pipeline, Unity Test Framework.</span><span lang="fr">Unity 6 ; Unity CLI, Unity Pipeline, Unity Test Framework.</span></dd>
                   <dt><span lang="en">Limits</span><span lang="fr">Limites</span></dt><dd><span lang="en">ZL-12 is a fictional concept. The in-app panels, not shown in these images, carry historical project telemetry, not new performance benchmarks.</span><span lang="fr">ZL-12 est un concept fictif. Les panneaux de l'application, absents de ces images, affichent une télémétrie historique du projet, pas de nouveaux benchmarks de performance.</span></dd>
@@ -634,11 +650,10 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
       </div>
     </section>
 
-    <!-- ---------------------------------------------------------- earlier -->
     <section id="earlier" aria-labelledby="earlier-h">
       <div class="sec-head">
         <h2 id="earlier-h"><span lang="en">Earlier work</span><span lang="fr">Travaux antérieurs</span></h2>
-        <p><span lang="en">Hand-made shaders, VFX and level work, from before I worked in agent loops. On ArtStation.</span><span lang="fr">Shaders, VFX et niveaux faits à la main, avant le travail en boucles d'agents. Sur ArtStation.</span></p>
+        <p><span lang="en">Shaders, VFX and level work, made by hand. On ArtStation.</span><span lang="fr">Shaders, VFX et niveaux, réalisés à la main. Sur ArtStation.</span></p>
       </div>
       <div class="earlier">
         <a href="https://www.artstation.com/artwork/lERzNG" target="_blank" rel="noopener">
@@ -660,7 +675,6 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
       </div>
     </section>
 
-    <!-- ---------------------------------------------------------- about -->
     <section id="about" aria-labelledby="about-h">
       <div class="sec-head">
         <h2 id="about-h"><span lang="en">About</span><span lang="fr">Profil</span></h2>
@@ -689,278 +703,342 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
   </div>
 </main>
 
-<!-- ================================================================ DESTROYER -->
 <main class="view" data-view="destroyer" hidden>
   <div class="wrap">
     <div class="case-top">
       <a class="back" href="#work"><span lang="en">← All work</span><span lang="fr">← Tous les projets</span></a>
-      <p class="first" lang="fr">Étude de cas détaillée en anglais.</p>
       <h1 class="case-title">Destroyer (fan art)</h1>
-      <p class="first">Fan art of the Destroyer armour from Marvel's film Thor (2011). Non-commercial.</p>
-      <p class="case-claim">A 34-second film in which every pixel is ray-marched in a WebGL2 fragment shader and every sound is synthesised in WebAudio, with no models, no textures and no audio samples. Before it, a Houdini-built armour destroyed in Unreal.</p>
+      <p class="case-claim" lang="en">A 34-second film in which every pixel is ray-marched in a WebGL2 fragment shader and every sound is synthesised in WebAudio, with no models, no textures and no audio samples. Before it, a Houdini-built armour destroyed in Unreal.</p>
+      <p class="case-claim" lang="fr">Un film de 34 secondes dont chaque pixel est calculé par ray marching dans un fragment shader WebGL2 et chaque son synthétisé en WebAudio, sans modèle, sans texture et sans échantillon audio. Avant lui, une armure construite sous Houdini et détruite dans Unreal.</p>
       <dl class="facts">
-        <div><dt>Role</dt><dd>Solo. I engineered the loop and made its calls on both pipelines</dd></div>
-        <div><dt>Tools</dt><dd>WebGL2, WebAudio; Houdini 22.0.429; Unreal Engine 5.8</dd></div>
-        <div><dt>Dates</dt><dd>14–30 September 2026</dd></div>
-        <div><dt>Context</dt><dd>Self-initiated during the GOBELINS “Houdini + Python Bootcamp”. Both films finished.</dd></div>
+        <div><dt><span lang="en">Subject</span><span lang="fr">Sujet</span></dt><dd><span lang="en">Fan art of the Destroyer armour from Marvel's film Thor (2011). Non-commercial.</span><span lang="fr">Fan art de l'armure du Destroyer, tirée du film Thor de Marvel (2011). Non commercial.</span></dd></div>
+        <div><dt><span lang="en">Context</span><span lang="fr">Contexte</span></dt><dd><span lang="en">Solo, self-initiated during the GOBELINS “Houdini + Python Bootcamp”, 14–30 September 2026. Both films finished.</span><span lang="fr">En solo, à mon initiative, pendant le « Houdini + Python Bootcamp » de GOBELINS, du 14 au 30 septembre 2026. Les deux films sont terminés.</span></dd></div>
+        <div><dt><span lang="en">Tools</span><span lang="fr">Outils</span></dt><dd>WebGL2, WebAudio; Houdini 22.0.429; Unreal Engine 5.8</dd></div>
+        <div><dt><span lang="en">Role</span><span lang="fr">Rôle</span></dt><dd><span lang="en">Both pipelines designed and judged by me; built by AI agents</span><span lang="fr">Les deux pipelines conçus et jugés par moi ; construits par des agents IA</span></dd></div>
       </dl>
     </div>
 
     <div class="film">
       <video controls preload="metadata" playsinline poster="media/d-step.jpg" src="media/destroyer-film.mp4"></video>
-      <p class="cap">The WebGL film, 1080p24, with its synthesised soundtrack: 816 frames, 34 s, 48 samples per pixel. The end title reads: <i>A world drawn in distance fields and scored in code.</i></p>
+      <p class="cap" lang="en">The WebGL film, 1080p24, with its synthesised soundtrack: 816 frames, 34 s, 48 samples per pixel. The end title reads: <i>A world drawn in distance fields and scored in code.</i></p>
+      <p class="cap" lang="fr">Le film WebGL, 1080p24, avec sa bande-son synthétisée : 816 images, 34 s, 48 échantillons par pixel. Le titre de fin : <i>A world drawn in distance fields and scored in code.</i></p>
     </div>
     <div class="live" data-live>
-      <a class="btn" href="live/destroyer.html" target="_blank" rel="noopener">Run it live in the browser</a>
-      <p>A single ~250 KiB HTML file renders the film and its sound in real time; you can play, pause and drag through time. A cold start, from compiling the shaders to playback, took 34–47 s in testing, depending on the machine.</p>
+      <p class="wait" lang="en"><b>Allow 34–47 s for a cold start.</b> A single ~250 KiB HTML file compiles its shaders, then renders the film and its sound in real time; you can play, pause and drag through time.</p>
+      <p class="wait" lang="fr"><b>Comptez 34 à 47 s au premier lancement.</b> Un seul fichier HTML d'environ 250 Kio compile ses shaders, puis calcule le film et son son en temps réel ; on peut lire, mettre en pause et se déplacer dans le temps.</p>
+      <a class="btn" href="live/destroyer.html" target="_blank" rel="noopener"><span lang="en">Run it live in the browser</span><span lang="fr">Lancer en temps réel dans le navigateur</span></a>
     </div>
 
     <div class="block">
-      <h2>Two versions</h2>
+      <h2><span lang="en">Two versions</span><span lang="fr">Deux versions</span></h2>
       <div class="twin">
         <article>
           <div class="plate"><video controls muted preload="metadata" playsinline poster="media/d-ue-beam.jpg" src="media/destroyer-ue.mp4"></video></div>
           <h3>Houdini → Unreal</h3>
-          <ul>
+          <ul lang="en">
             <li>471 rigid armour plates, rigged with KineFX</li>
             <li>Destruction baked and played back in Unreal Engine 5.8</li>
             <li>Environment: a Gaussian-splat scene generated with Hunyuan3D</li>
             <li>30 s film, 1080p24 (shown here without sound)</li>
           </ul>
+          <ul lang="fr">
+            <li>471 plaques d'armure rigides, riggées avec KineFX</li>
+            <li>Destruction précalculée puis rejouée dans Unreal Engine 5.8</li>
+            <li>Décor : une scène en Gaussian splats générée avec Hunyuan3D</li>
+            <li>Film de 30 s, 1080p24 (montré ici sans le son)</li>
+          </ul>
         </article>
         <article>
           <div class="plate"><img src="media/d-garden-1280.jpg" alt="Behind the breached wall: a long pool leads to a backlit tree, cypresses and flower beds, birds in a dusk sky." loading="lazy"></div>
-          <h3>Procedural remake, WebGL2</h3>
-          <ul>
+          <h3><span lang="en">Procedural remake, WebGL2</span><span lang="fr">Refonte procédurale, WebGL2</span></h3>
+          <ul lang="en">
             <li>Every pixel ray-marched through signed-distance fields</li>
             <li>Every sound sample synthesised in WebAudio</li>
             <li>816 frames, 1080p24, 48 samples per pixel</li>
             <li>Live single-file build, ~250 KiB</li>
+          </ul>
+          <ul lang="fr">
+            <li>Chaque pixel calculé par ray marching dans des champs de distance signée</li>
+            <li>Chaque échantillon sonore synthétisé en WebAudio</li>
+            <li>816 images, 1080p24, 48 échantillons par pixel</li>
+            <li>Version temps réel en un seul fichier, ~250 Kio</li>
           </ul>
         </article>
       </div>
     </div>
 
     <div class="block">
-      <h2>Inside the WebGL version</h2>
+      <h2><span lang="en">Inside the WebGL version</span><span lang="fr">Dans la version WebGL</span></h2>
       <div class="how">
         <figure>
           <img src="media/d-helmet.jpg" alt="Close-up of the louvred helmet against a blue-violet sky." loading="lazy">
-          <figcaption><p class="fig">16</p><h3>Rigid bones</h3><p>The armour is built from distance-field shapes carried by 16 rigid bones.</p></figcaption>
+          <figcaption><p class="fig">16</p><h3><span lang="en">Rigid bones</span><span lang="fr">Os rigides</span></h3><p lang="en">The armour is built from distance-field shapes carried by 16 rigid bones.</p><p lang="fr">L'armure est faite de formes en champs de distance portées par 16 os rigides.</p></figcaption>
         </figure>
         <figure>
           <img src="media/d-breach-1280.jpg" alt="The breached wall: stepped broken bricks frame a backlit tree and a flight of birds." loading="lazy">
-          <figcaption><p class="fig">168</p><h3>Rigid bodies</h3><p>Pre-computed once, at start-up, into 60 Hz trajectories. No cache.</p></figcaption>
+          <figcaption><p class="fig">168</p><h3><span lang="en">Rigid bodies</span><span lang="fr">Corps rigides</span></h3><p lang="en">Computed once, at start-up, into 60 Hz trajectories. No cache.</p><p lang="fr">Calculés une seule fois, au démarrage, en trajectoires à 60 Hz. Aucun cache.</p></figcaption>
         </figure>
         <figure>
           <img src="media/d-visor-1280.jpg" alt="The visor slides open on a vertical furnace; sparks are drawn into it." loading="lazy">
-          <figcaption><p class="fig">48</p><h3>Samples per pixel</h3><p>One set of 48 sub-frame samples per pixel solves anti-aliasing, depth of field, motion blur, soft shadows and glossy reflections at once. The 3840×2160 stills here are re-renders of film frames at the same 48 samples.</p></figcaption>
+          <figcaption><p class="fig">48</p><h3><span lang="en">Samples per pixel</span><span lang="fr">Échantillons par pixel</span></h3><p lang="en">One set of 48 sub-frame samples per pixel solves anti-aliasing, depth of field, motion blur, soft shadows and glossy reflections at once. The 3840×2160 stills here are re-renders of film frames at the same 48 samples.</p><p lang="fr">Un même jeu de 48 échantillons temporels par pixel règle d'un coup l'anticrénelage, la profondeur de champ, le flou de mouvement, les ombres douces et les reflets brillants. Les images 3840×2160 de cette page sont des images du film recalculées avec les mêmes 48 échantillons.</p></figcaption>
         </figure>
         <figure>
           <img src="media/d-beam-1280.jpg" alt="The beam strikes the wall at the base; molten paving glows." loading="lazy">
-          <figcaption><p class="fig">9</p><h3>Shots</h3><p>Nine shots in 34 seconds, from the first ember to the garden behind the wall.</p></figcaption>
+          <figcaption><p class="fig">9</p><h3><span lang="en">Shots</span><span lang="fr">Plans</span></h3><p lang="en">Nine shots in 34 seconds, from the first ember to the garden behind the wall.</p><p lang="fr">Neuf plans en 34 secondes, de la première braise au jardin derrière le mur.</p></figcaption>
         </figure>
       </div>
     </div>
 
     <div class="block">
-      <h2>Frame 425, taken apart</h2>
+      <h2><span lang="en">Frame 425, taken apart</span><span lang="fr">L'image 425, démontée</span></h2>
       <div class="series" style="--n: 3">
-        <figure><img src="media/d-beam-1280.jpg" alt="Final frame 425: the beam strikes the ornamented wall, bricks fly." loading="lazy"><figcaption>final, 48 samples per pixel</figcaption></figure>
-        <figure><img src="media/d-normals.jpg" alt="The same frame as world-space normals: the wall, its pilasters and the flying bricks in flat false colours." loading="lazy"><figcaption>world normals</figcaption></figure>
-        <figure><img src="media/d-steps.jpg" alt="The same frame as a heat map of ray-march steps per pixel, dark on the wall face, bright along the ground and the sky line." loading="lazy"><figcaption>ray-march steps per pixel <span class="legend"><span>8</span><i></i><span>176</span></span></figcaption></figure>
+        <figure><img src="media/d-beam-1280.jpg" alt="Final frame 425: the beam strikes the ornamented wall, bricks fly." loading="lazy"><figcaption><span lang="en">final, 48 samples per pixel</span><span lang="fr">image finale, 48 échantillons par pixel</span></figcaption></figure>
+        <figure><img src="media/d-normals.jpg" alt="The same frame as world-space normals: the wall, its pilasters and the flying bricks in flat false colours." loading="lazy"><figcaption><span lang="en">world normals</span><span lang="fr">normales (espace monde)</span></figcaption></figure>
+        <figure><img src="media/d-steps.jpg" alt="The same frame as a heat map of ray-march steps per pixel, dark on the wall face, bright along the ground and the sky line." loading="lazy"><figcaption><span lang="en">ray-march steps per pixel</span><span lang="fr">pas de ray marching par pixel</span> <span class="legend"><span>8</span><i></i><span>176</span></span></figcaption></figure>
       </div>
-      <p class="cap">Same camera, same frame. Primary rays take 8 to 176 march steps per pixel: median 18, 95th percentile 64. The beam's volume is composited afterwards, so the geometry passes show the wall behind it.</p>
+      <p class="cap" lang="en">Same camera, same frame. Primary rays take 8 to 176 march steps per pixel: median 18, 95th percentile 64. The beam's volume is composited afterwards, so the geometry passes show the wall behind it.</p>
+      <p class="cap" lang="fr">Même caméra, même image. Les rayons primaires font de 8 à 176 pas par pixel : médiane 18, 95ᵉ centile 64. Le volume du rayon est composité après coup, d'où le mur visible derrière lui dans les passes de géométrie.</p>
     </div>
 
     <div class="block">
-      <h2>Credits</h2>
+      <h2><span lang="en">Credits</span><span lang="fr">Crédits</span></h2>
       <dl class="credit-block">
-        <dt>Me</dt><dd>I engineered the loop and made its calls on both pipelines:
+        <dt><span lang="en">Me</span><span lang="fr">Mon rôle</span></dt>
+        <dd lang="en">Both pipelines were mine to design and to judge. The calls that shaped the film:
           <ul class="calls">
-            <li>After the 471-plate Houdini → Unreal bake, had the film rebuilt from zero in code, with the bake as reference only: no models, no textures, no audio samples, and neither Houdini nor Unreal opened.</li>
-            <li>When the single shader took 125 s to compile on ANGLE / D3D and crashed the GPU process on the first frame, had it split into three programs (about 10 s).</li>
-            <li>Set the nine-shot storyboard.</li>
-            <li>Had the form, the wall pattern and the garden redesigned rather than copied from the Unreal version.</li>
-            <li>Accepted each render.</li>
+            <li>Made the subject twice. After the 471-plate Houdini → Unreal bake, I set a harder brief for the second film: rebuild it from zero in code, with the bake as reference only, no models, no textures, no audio samples, and neither Houdini nor Unreal opened.</li>
+            <li>When the single shader took 125 s to compile on ANGLE / D3D and crashed the GPU process on its first frame, I chose to split it into three shader programs; compiling dropped to about 10 s.</li>
+            <li>Storyboarded the nine shots.</li>
+            <li>Asked for a new form, wall pattern and garden rather than a copy of the Unreal version.</li>
           </ul></dd>
-        <dt>Agents</dt><dd>The Houdini network, the Unreal bake and the WebGL implementation, by Codex and Claude Code; each stage is recorded in the project files.</dd>
-        <dt>Third party</dt><dd>The character: the Destroyer armour from Marvel's Thor (2011), as non-commercial fan art. Concept reference images were generated. Unreal version: the environment is a Hunyuan3D-generated Gaussian-splat scene; PICO Splat is a third-party plugin, locally modified; sound effects are CC0, from Freesound (Nox_Sound, AGMoneyTrigga, LilMati, msavioti, Sheyvan, roman_cgr, fthgurdy) and Kenney's Sci-Fi Sounds and Impact Sounds.</dd>
-        <dt>Limits</dt><dd>Unreal version: the beam is too wide, the melting is blocky, and translucent splat sorting is approximate. The remake redesigns the form, the wall pattern and the garden; it is not a copy of the Unreal version.</dd>
+        <dd lang="fr">Les deux pipelines, je les ai conçus et jugés. Les décisions qui ont fait le film :
+          <ul class="calls">
+            <li>Traiter le sujet deux fois. Après la version Houdini → Unreal à 471 plaques, j'ai fixé un brief plus dur pour le second film : tout refaire à partir de zéro, en code, la première version ne servant que de référence ; aucun modèle, aucune texture, aucun échantillon audio, et ni Houdini ni Unreal ouverts.</li>
+            <li>Quand le shader unique a mis 125 s à compiler sous ANGLE / D3D et fait planter le processus GPU dès la première image, j'ai choisi de le découper en trois programmes ; la compilation est tombée à environ 10 s.</li>
+            <li>Le découpage en neuf plans.</li>
+            <li>Une forme, un motif de mur et un jardin redessinés, plutôt qu'une copie de la version Unreal.</li>
+          </ul></dd>
+        <dt>Agents</dt>
+        <dd lang="en">The Houdini network, the Unreal bake and the WebGL implementation, by Codex and Claude Code; each stage is recorded in the project files.</dd>
+        <dd lang="fr">Le réseau Houdini, le bake Unreal et l'implémentation WebGL, par Codex et Claude Code ; chaque étape est consignée dans les fichiers du projet.</dd>
+        <dt><span lang="en">Third party</span><span lang="fr">Tiers</span></dt>
+        <dd lang="en">The character: the Destroyer armour from Marvel's Thor (2011), as non-commercial fan art. Concept reference images were generated. Unreal version: the environment is a Hunyuan3D-generated Gaussian-splat scene; PICO Splat is a third-party plugin, locally modified; sound effects are CC0, from Freesound (Nox_Sound, AGMoneyTrigga, LilMati, msavioti, Sheyvan, roman_cgr, fthgurdy) and Kenney's Sci-Fi Sounds and Impact Sounds.</dd>
+        <dd lang="fr">Le personnage : l'armure du Destroyer, tirée de Thor de Marvel (2011), en fan art non commercial. Les images de référence du concept ont été générées. Version Unreal : le décor est une scène en Gaussian splats générée avec Hunyuan3D ; PICO Splat est un plugin tiers, modifié localement ; les effets sonores sont en CC0, issus de Freesound (Nox_Sound, AGMoneyTrigga, LilMati, msavioti, Sheyvan, roman_cgr, fthgurdy) et des packs Sci-Fi Sounds et Impact Sounds de Kenney.</dd>
+        <dt><span lang="en">Limits</span><span lang="fr">Limites</span></dt>
+        <dd lang="en">Unreal version: the beam is too wide, the melting is blocky, and translucent splat sorting is approximate. The remake redesigns the form, the wall pattern and the garden; it is not a copy of the Unreal version.</dd>
+        <dd lang="fr">Version Unreal : le rayon est trop large, la fonte est en blocs, et le tri des splats translucides est approximatif. La refonte redessine la forme, le motif du mur et le jardin ; ce n'est pas une copie de la version Unreal.</dd>
       </dl>
     </div>
     <nav class="next" aria-label="Projects"><a href="#work"><span lang="en">All work</span><span lang="fr">Tous les projets</span></a><a href="#house"><span lang="en">Next: Procedural House</span><span lang="fr">Projet suivant : Procedural House</span></a></nav>
   </div>
 </main>
 
-<!-- ================================================================ HOUSE -->
 <main class="view" data-view="house" hidden>
   <div class="wrap">
     <div class="case-top">
       <a class="back" href="#work"><span lang="en">← All work</span><span lang="fr">← Tous les projets</span></a>
-      <p class="first" lang="fr">Étude de cas détaillée en anglais.</p>
       <h1 class="case-title">Procedural House</h1>
-      <p class="first">Course project: “Procedural Modeling in Houdini”, taught by Antonis Fort at GOBELINS. Built from his starter file, AF_00_HouseGenerator.hipnc.</p>
-      <p class="case-claim">One spline is the only input. A PCG shape grammar inside Unreal rebuilds the whole house from it: 691 full rebuilds in the demo, with a median of 1.731 s each.</p>
+      <p class="case-claim" lang="en">One spline is the only input. A PCG shape grammar inside Unreal rebuilds the whole house from it: 691 full rebuilds in the demo, with a median of 1.731 s each.</p>
+      <p class="case-claim" lang="fr">Une seule spline en entrée : une grammaire de formes PCG, dans Unreal, en reconstruit toute la maison. 691 reconstructions complètes dans la démo, en 1,731 s chacune (médiane).</p>
       <dl class="facts">
-        <div><dt>Role</dt><dd>Solo. I engineered the loop: art direction, design rules, milestone acceptance</dd></div>
-        <div><dt>Tools</dt><dd>Houdini 22.0.466; Unreal Engine 5.8.4; UE 5.9 Preview (PCG Shape Grammar, Geometry Script, Python nodes)</dd></div>
-        <div><dt>Dates</dt><dd>5–26 November 2026</dd></div>
-        <div><dt>Status</dt><dd>Finished; submitted on 26 November 2026</dd></div>
+        <div><dt><span lang="en">Context</span><span lang="fr">Contexte</span></dt><dd><span lang="en">Course project, solo: “Procedural Modeling in Houdini”, taught by Antonis Fort at GOBELINS, built from his starter file AF_00_HouseGenerator.hipnc.</span><span lang="fr">Projet de cours, en solo : « Procedural Modeling in Houdini », enseigné par Antonis Fort à GOBELINS, à partir de son fichier de départ AF_00_HouseGenerator.hipnc.</span></dd></div>
+        <div><dt><span lang="en">Tools</span><span lang="fr">Outils</span></dt><dd><span lang="en">Houdini 22.0.466; Unreal Engine 5.8.4; UE 5.9 Preview (PCG Shape Grammar, Geometry Script, Python nodes)</span><span lang="fr">Houdini 22.0.466 ; Unreal Engine 5.8.4 ; UE 5.9 Preview (PCG Shape Grammar, Geometry Script, nœuds Python)</span></dd></div>
+        <div><dt><span lang="en">Dates</span><span lang="fr">Dates</span></dt><dd><span lang="en">5–26 November 2026; submitted on 26 November</span><span lang="fr">Du 5 au 26 novembre 2026 ; rendu le 26 novembre</span></dd></div>
+        <div><dt><span lang="en">Role</span><span lang="fr">Rôle</span></dt><dd><span lang="en">Art direction, design rules and milestone sign-off by me; built by AI agents</span><span lang="fr">Direction artistique, règles de conception et validation des étapes par moi ; construit par des agents IA</span></dd></div>
       </dl>
     </div>
 
     <div class="plate" style="margin-top: 28px">
       <img src="media/h-spline.jpg" srcset="media/h-spline-1280.jpg 1280w, media/h-spline.jpg 2560w" sizes="(min-width: 1600px) 1560px, 96vw" alt="An L-shaped colonial house with dormers and a red base course, and in front of it the yellow spline with three control points that generated it." loading="eager">
-      <div class="band"><span><b>INPUT</b>this yellow line, three points</span><span><b>OUTPUT</b>the whole house</span></div>
+      <div class="band"><span lang="en"><b>INPUT</b>this yellow line, three points</span><span lang="en"><b>OUTPUT</b>the whole house</span><span lang="fr"><b>ENTRÉE</b>cette ligne jaune, trois points</span><span lang="fr"><b>SORTIE</b>toute la maison</span></div>
     </div>
-    <p class="cap">Visualisation render: the saved Unreal house redrawn in Houdini's OpenGL view, with the spline offset forward for legibility and glass simplified to opaque.</p>
+    <p class="cap" lang="en">Visualisation render: the saved Unreal house redrawn in Houdini's OpenGL view, with the spline offset forward for legibility and glass simplified to opaque.</p>
+    <p class="cap" lang="fr">Rendu de visualisation : la maison enregistrée dans Unreal, redessinée dans la vue OpenGL de Houdini ; la spline est avancée pour rester lisible et le verre simplifié en opaque.</p>
 
     <div class="film">
       <video controls muted preload="metadata" playsinline poster="media/h-overview-1280.jpg" src="media/house-demo.mp4"></video>
-      <p class="cap">The demo video, 43.63 s, 1080p30. Frame-stepped capture: while the spline moves, every frame is its own full PCG rebuild (691 states in all); holds repeat a frame. Played back at 30 fps; it is not a live screen recording.</p>
+      <p class="cap" lang="en">The demo video, 43.63 s, 1080p30. Frame-stepped capture: while the spline moves, every frame is its own full PCG rebuild (691 states in all); holds repeat a frame. Played back at 30 fps; it is not a live screen recording.</p>
+      <p class="cap" lang="fr">La vidéo de démo, 43,63 s, 1080p30. Capture image par image : tant que la spline bouge, chaque image est une reconstruction PCG complète (691 états au total) ; les pauses répètent une image. Relue à 30 im/s ; ce n'est pas un enregistrement d'écran en direct.</p>
     </div>
 
     <div class="block">
-      <h2>Two generations</h2>
+      <h2><span lang="en">Two generations</span><span lang="fr">Deux générations</span></h2>
       <div class="twin">
         <article>
           <div class="plate"><img src="media/h-arcs.jpg" alt="A long house bent along an arc, dormers following the curve of the roof." loading="lazy">
-            <div class="band"><span><b>TEST HOUSES</b>14: straight, folded 30–120°, arcs</span></div></div>
-          <h3>v3 · Rules inside the engine (UE 5.9 Preview)</h3>
-          <ul>
+            <div class="band"><span lang="en"><b>TEST HOUSES</b>14: straight, folded 30–120°, arcs</span><span lang="fr"><b>MAISONS DE TEST</b>14 : droites, pliées de 30 à 120°, en arc</span></div></div>
+          <h3><span lang="en">v3 · Rules inside the engine (UE 5.9 Preview)</span><span lang="fr">v3 · Les règles dans le moteur (UE 5.9 Preview)</span></h3>
+          <ul lang="en">
             <li>The spline is the only input</li>
             <li>PCG Shape Grammar, Geometry Script and Python nodes, all inside the engine</li>
             <li>Edit the spline and regenerate: the whole house is rebuilt</li>
+            <li>Residential tier only</li>
+          </ul>
+          <ul lang="fr">
+            <li>La spline est la seule entrée</li>
+            <li>PCG Shape Grammar, Geometry Script et nœuds Python, entièrement dans le moteur</li>
+            <li>On modifie la spline, on régénère : toute la maison est reconstruite</li>
+            <li>Niveau résidentiel uniquement</li>
           </ul>
         </article>
         <article>
           <div class="figures" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
-            <div><p class="fig">6</p><p>HDAs</p></div>
-            <div><p class="fig">18</p><p>parameter templates</p></div>
-            <div><p class="fig">3</p><p>architectural tiers</p></div>
-            <div><p class="fig">1</p><p>Houdini network</p></div>
+            <div><p class="fig">6</p><p>HDA</p></div>
+            <div><p class="fig">18</p><p><span lang="en">parameter templates</span><span lang="fr">modèles de paramètres</span></p></div>
+            <div><p class="fig">3</p><p><span lang="en">architectural tiers</span><span lang="fr">niveaux architecturaux</span></p></div>
+            <div><p class="fig">1</p><p><span lang="en">Houdini network</span><span lang="fr">réseau Houdini</span></p></div>
           </div>
-          <h3>v2 · Three-tier generator (Houdini)</h3>
-          <ul>
+          <h3><span lang="en">v2 · Three-tier generator (Houdini)</span><span lang="fr">v2 · Générateur à trois niveaux (Houdini)</span></h3>
+          <ul lang="en">
             <li>Three architectural tiers from one Houdini network</li>
             <li>Layers and modules exported as OBJ, assembled in Unreal Engine 5.8.4</li>
             <li>In Unreal the tiers are baked results to switch between</li>
+          </ul>
+          <ul lang="fr">
+            <li>Trois niveaux architecturaux issus d'un seul réseau Houdini</li>
+            <li>Couches et modules exportés en OBJ, assemblés dans Unreal Engine 5.8.4</li>
+            <li>Dans Unreal, les niveaux sont des résultats précalculés que l'on permute</li>
           </ul>
         </article>
       </div>
     </div>
 
     <div class="block">
-      <h2>Three tiers, one core</h2>
+      <h2><span lang="en">Three tiers, one core</span><span lang="fr">Trois niveaux, un seul noyau</span></h2>
       <div class="series" style="--n: 3">
-        <figure><img src="media/h-tier0.jpg" alt="Tier 0: a compact two-storey villa with a hipped roof and two chimneys." loading="lazy"><figcaption>tier 0 · villa</figcaption></figure>
-        <figure><img src="media/h-tier1.jpg" alt="Tier 1: the villa grown into a longer house with a mansard tower." loading="lazy"><figcaption>tier 1 · cottage villa</figcaption></figure>
-        <figure><img src="media/h-tier2.jpg" alt="Tier 2: a palace with a green dome, two mansard pavilions and a columned portico." loading="lazy"><figcaption>tier 2 · palace</figcaption></figure>
+        <figure><img src="media/h-tier0.jpg" alt="Tier 0: a compact two-storey villa with a hipped roof and two chimneys." loading="lazy"><figcaption><span lang="en">tier 0 · villa</span><span lang="fr">niveau 0 · villa</span></figcaption></figure>
+        <figure><img src="media/h-tier1.jpg" alt="Tier 1: the villa grown into a longer house with a mansard tower." loading="lazy"><figcaption><span lang="en">tier 1 · cottage villa</span><span lang="fr">niveau 1 · grande villa</span></figcaption></figure>
+        <figure><img src="media/h-tier2.jpg" alt="Tier 2: a palace with a green dome, two mansard pavilions and a columned portico." loading="lazy"><figcaption><span lang="en">tier 2 · palace</span><span lang="fr">niveau 2 · palais</span></figcaption></figure>
       </div>
-      <p class="cap">v2, Houdini. Same camera, same light, same ground. Art direction: each higher tier grows out of the same core.</p>
+      <p class="cap" lang="en">v2, Houdini. Same camera, same light, same ground. Art direction: each higher tier grows out of the same core.</p>
+      <p class="cap" lang="fr">v2, Houdini. Même caméra, même lumière, même sol. Direction artistique : chaque niveau supérieur pousse à partir du même noyau.</p>
     </div>
 
     <div class="block">
-      <h2>Parameter study</h2>
-      <a href="media/h-variants.jpg" target="_blank" rel="noopener" class="plate" style="background: #0e0f11"><img src="media/h-variants-1280.jpg" srcset="media/h-variants-1280.jpg 1280w, media/h-variants.jpg 2560w" sizes="(min-width: 1600px) 1560px, 96vw" alt="Twenty Houdini OpenGL views of the generator in a grid: columns vary wing width, floor heights, roof pitch, dome height and the random seed; each cell carries its dimensions, instance count and zero errors and warnings." loading="lazy" style="aspect-ratio: auto"></a>
-      <p class="cap">Twenty variants from the v2 generator in Houdini's OpenGL view: wing width, floor heights, roof pitch, dome height and the parameter seed. Each cell carries its measured dimensions, instance count, errors and warnings. Open for full size.</p>
+      <h2><span lang="en">Parameter study</span><span lang="fr">Étude des paramètres</span></h2>
+      <a href="media/h-variants.jpg" target="_blank" rel="noopener" class="plate" style="background: #0e0f11"><img src="media/h-variants-1280.jpg" srcset="media/h-variants-1280.jpg 1280w, media/h-variants.jpg 2560w" sizes="(min-width: 1600px) 1560px, 96vw" alt="Twenty Houdini OpenGL views of the generator in a grid, varying wing width, floor heights, roof pitch and dome height, plus four parameter sets drawn at random by the capture script; each cell carries its dimensions, instance count and zero errors and warnings." loading="lazy" style="aspect-ratio: auto"></a>
+      <p class="cap" lang="en">Twenty variants from the v2 generator in Houdini's OpenGL view: wing width, floor heights, roof pitch and dome height, plus four parameter sets drawn at random by the capture script (the generator itself has no seed parameter). Each cell carries its measured dimensions, instance count, errors and warnings. Open for full size.</p>
+      <p class="cap" lang="fr">Vingt variantes du générateur v2 dans la vue OpenGL de Houdini : largeur d'aile, hauteurs d'étage, pente de toit et hauteur de dôme, plus quatre jeux de paramètres tirés au hasard par le script de capture (le générateur lui-même n'a pas de paramètre de graine). Chaque case porte ses dimensions mesurées, son nombre d'instances, ses erreurs et ses avertissements. Cliquer pour la taille réelle.</p>
     </div>
 
     <div class="block">
-      <h2>One graph, twelve splines</h2>
+      <h2><span lang="en">One graph, twelve splines</span><span lang="fr">Un graphe, douze splines</span></h2>
       <div class="splines">
-        <figure><img src="media/h-s01.jpg" alt="Generated house for a fold, 90° spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>fold, 90°</figcaption></figure>
-        <figure><img src="media/h-s02.jpg" alt="Generated house for a fold, 118° spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>fold, 118°</figcaption></figure>
-        <figure><img src="media/h-s03.jpg" alt="Generated house for a fold, 33° spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>fold, 33°</figcaption></figure>
-        <figure><img src="media/h-s04.jpg" alt="Generated house for a 90° fold with legs of 11 m and 17.5 m; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>fold, 90°, legs 11 / 17.5 m</figcaption></figure>
-        <figure><img src="media/h-s05.jpg" alt="Generated house for a stretch, 6 m spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>stretch, 6 m</figcaption></figure>
-        <figure><img src="media/h-s06.jpg" alt="Generated house for a stretch, 12 m spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>stretch, 12 m</figcaption></figure>
-        <figure><img src="media/h-s07.jpg" alt="Generated house for a stretch, 18 m spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>stretch, 18 m</figcaption></figure>
-        <figure><img src="media/h-s08.jpg" alt="Generated house for a stretch, 30 m spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>stretch, 30 m</figcaption></figure>
-        <figure><img src="media/h-s09.jpg" alt="Generated house for a bend, straight spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>bend, straight</figcaption></figure>
-        <figure><img src="media/h-s10.jpg" alt="Generated house for a bend, convex R 20 m spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>bend, convex R 20 m</figcaption></figure>
-        <figure><img src="media/h-s11.jpg" alt="Generated house for a bend, concave R 40 m spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>bend, concave R 40 m</figcaption></figure>
-        <figure><img src="media/h-s12.jpg" alt="Generated house for a bend, concave R 20 m spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption>bend, concave R 20 m</figcaption></figure>
+        <figure><img src="media/h-s01.jpg" alt="Generated house for a 90° fold; the spline is drawn in yellow above the roof." loading="lazy"><figcaption><span lang="en">fold, 90°</span><span lang="fr">pli, 90°</span></figcaption></figure>
+        <figure><img src="media/h-s02.jpg" alt="Generated house for a 118° fold; the spline is drawn in yellow above the roof." loading="lazy"><figcaption><span lang="en">fold, 118°</span><span lang="fr">pli, 118°</span></figcaption></figure>
+        <figure><img src="media/h-s03.jpg" alt="Generated house for a 33° fold; the spline is drawn in yellow above the roof." loading="lazy"><figcaption><span lang="en">fold, 33°</span><span lang="fr">pli, 33°</span></figcaption></figure>
+        <figure><img src="media/h-s04.jpg" alt="Generated house for a 90° fold with legs of 11 m and 17.5 m; the spline is drawn in yellow above the roof." loading="lazy"><figcaption><span lang="en">fold, 90°, legs 11 / 17.5 m</span><span lang="fr">pli, 90°, bras 11 / 17,5 m</span></figcaption></figure>
+        <figure><img src="media/h-s05.jpg" alt="Generated house for a 6 m straight spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption><span lang="en">stretch, 6 m</span><span lang="fr">longueur, 6 m</span></figcaption></figure>
+        <figure><img src="media/h-s06.jpg" alt="Generated house for a 12 m straight spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption><span lang="en">stretch, 12 m</span><span lang="fr">longueur, 12 m</span></figcaption></figure>
+        <figure><img src="media/h-s07.jpg" alt="Generated house for an 18 m straight spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption><span lang="en">stretch, 18 m</span><span lang="fr">longueur, 18 m</span></figcaption></figure>
+        <figure><img src="media/h-s08.jpg" alt="Generated house for a 30 m straight spline; the spline is drawn in yellow above the roof." loading="lazy"><figcaption><span lang="en">stretch, 30 m</span><span lang="fr">longueur, 30 m</span></figcaption></figure>
+        <figure><img src="media/h-s09.jpg" alt="Generated house for a straight spline in the bend series; the spline is drawn in yellow above the roof." loading="lazy"><figcaption><span lang="en">bend, straight</span><span lang="fr">courbe, droite</span></figcaption></figure>
+        <figure><img src="media/h-s10.jpg" alt="Generated house for a convex bend of radius 20 m; the spline is drawn in yellow above the roof." loading="lazy"><figcaption><span lang="en">bend, convex R 20 m</span><span lang="fr">courbe, convexe R 20 m</span></figcaption></figure>
+        <figure><img src="media/h-s11.jpg" alt="Generated house for a concave bend of radius 40 m; the spline is drawn in yellow above the roof." loading="lazy"><figcaption><span lang="en">bend, concave R 40 m</span><span lang="fr">courbe, concave R 40 m</span></figcaption></figure>
+        <figure><img src="media/h-s12.jpg" alt="Generated house for a concave bend of radius 20 m; the spline is drawn in yellow above the roof." loading="lazy"><figcaption><span lang="en">bend, concave R 20 m</span><span lang="fr">courbe, concave R 20 m</span></figcaption></figure>
       </div>
-      <p class="cap">Raw captures, no overlays. The yellow line is the spline, the only input; everything under it is generated.</p>
+      <p class="cap" lang="en">Raw captures, no overlays. The yellow line is the spline, the only input; everything under it is generated.</p>
+      <p class="cap" lang="fr">Captures brutes, sans retouche. La ligne jaune est la spline, la seule entrée ; tout ce qui est dessous est généré.</p>
     </div>
 
     <div class="block">
-      <h2>The PCG graph</h2>
+      <h2><span lang="en">The PCG graph</span><span lang="fr">Le graphe PCG</span></h2>
       <div class="plate"><img src="media/h-pcg.jpg" alt="The PCG graph in the Unreal Engine 5.9 Preview editor." loading="lazy" style="aspect-ratio: auto"></div>
-      <p class="cap">The whole house in one PCG graph (UE 5.9 Preview): shape grammar, Geometry Script components and Python nodes.</p>
+      <p class="cap" lang="en">The whole house in one PCG graph (UE 5.9 Preview): shape grammar, Geometry Script components and Python nodes.</p>
+      <p class="cap" lang="fr">Toute la maison dans un seul graphe PCG (UE 5.9 Preview) : grammaire de formes, composants Geometry Script et nœuds Python.</p>
     </div>
 
     <div class="block">
-      <h2>Generated houses</h2>
+      <h2><span lang="en">Generated houses</span><span lang="fr">Maisons générées</span></h2>
       <div class="gallery">
         <figure class="g6"><img src="media/h-crescent.jpg" srcset="media/h-crescent-1280.jpg 1280w, media/h-crescent.jpg 2560w" sizes="96vw" alt="Crescent street: a long curved house and a smaller house across the road." loading="lazy"></figure>
-        <figure class="g3"><img src="media/h-street-1280.jpg" alt="Main street at eye level, houses on both sides." loading="lazy"><figcaption>Main street, eye level</figcaption></figure>
-        <figure class="g3"><img src="media/h-top-1280.jpg" alt="Top view: houses following the street's straight runs, folds and arcs." loading="lazy"><figcaption>Top view: each house follows its own spline</figcaption></figure>
-        <figure class="g2"><img src="media/h-entrance-1280.jpg" alt="Entrance porch with columns, pediment and brick steps." loading="lazy"><figcaption>Porch</figcaption></figure>
-        <figure class="g2"><img src="media/h-dormer-1280.jpg" alt="Dormers on a shingled roof." loading="lazy"><figcaption>Dormers</figcaption></figure>
-        <figure class="g2"><img src="media/h-elevation-1280.jpg" alt="Front elevation of a long two-storey house with nine dormers." loading="lazy"><figcaption>Front elevation</figcaption></figure>
+        <figure class="g3"><img src="media/h-street-1280.jpg" alt="Main street at eye level, houses on both sides." loading="lazy"><figcaption><span lang="en">Main street, eye level</span><span lang="fr">Rue principale, à hauteur d'œil</span></figcaption></figure>
+        <figure class="g3"><img src="media/h-top-1280.jpg" alt="Top view: houses following the street's straight runs, folds and arcs." loading="lazy"><figcaption><span lang="en">Top view: each house follows its own spline</span><span lang="fr">Vue de dessus : chaque maison suit sa propre spline</span></figcaption></figure>
+        <figure class="g2"><img src="media/h-entrance-1280.jpg" alt="Entrance porch with columns, pediment and brick steps." loading="lazy"><figcaption><span lang="en">Porch</span><span lang="fr">Porche</span></figcaption></figure>
+        <figure class="g2"><img src="media/h-dormer-1280.jpg" alt="Dormers on a shingled roof." loading="lazy"><figcaption><span lang="en">Dormers</span><span lang="fr">Lucarnes</span></figcaption></figure>
+        <figure class="g2"><img src="media/h-elevation-1280.jpg" alt="Front elevation of a long two-storey house with nine dormers." loading="lazy"><figcaption><span lang="en">Front elevation</span><span lang="fr">Élévation de face</span></figcaption></figure>
       </div>
-      <p class="cap">3840×2160 stills from the demo level, flat-colour materials.</p>
+      <p class="cap" lang="en">3840×2160 stills from the demo level, flat-colour materials.</p>
+      <p class="cap" lang="fr">Images 3840×2160 tirées du niveau de démo, matériaux en couleurs unies.</p>
     </div>
 
     <div class="block">
-      <h2>Credits</h2>
+      <h2><span lang="en">Credits</span><span lang="fr">Crédits</span></h2>
       <dl class="credit-block">
-        <dt>Me</dt><dd>I engineered the loop and made its calls, as recorded on page 20 of the project documentation:
+        <dt><span lang="en">Me</span><span lang="fr">Mon rôle</span></dt>
+        <dd lang="en">The decisions, as page 20 of the project documentation records them:
           <ul class="calls">
-            <li>Art direction: each higher tier grows out of one shared core.</li>
+            <li>Art direction: rank shows as growth; each higher tier grows out of one shared core.</li>
             <li>Design rules: structure kept apart from style, and a written principles file for every build.</li>
-            <li>Threw out the first, all-VEX version and had it rebuilt with the course's method.</li>
-            <li>Moved v3 into UE 5.9 Preview, built from engine-generated components.</li>
+            <li>Threw out the first, all-VEX version and chose to rebuild it with the course's method.</li>
+            <li>Took v3 into UE 5.9 Preview, built from engine-generated components.</li>
             <li>Set the range of spline shapes it supports.</li>
-            <li>Accepted each milestone on the rendered images; the residential tier's look passed on 17 November 2026.</li>
+            <li>Judged each milestone on the rendered images; the residential tier's look passed on 17 November 2026.</li>
           </ul></dd>
-        <dt>Agents</dt><dd>Claude Code built the Houdini generator, the Unreal spline house and the reproducible capture tools. Gemini rewrote the tone of the documentation.</dd>
-        <dt>Third party</dt><dd>The course “Procedural Modeling in Houdini” by Antonis Fort and his starter file AF_00_HouseGenerator.hipnc. The teacher's files and course material are not distributed.</dd>
-        <dt>Limits</dt><dd>Flat-colour materials; no collision; near-straight arcs are missing the gable triangle (not fixed); the demo video is a frame-stepped full rebuild played back, not a live recording; whether dragging the spline in the editor rebuilds the house automatically has not been verified.</dd>
+        <dd lang="fr">Les décisions, telles que les consigne la page 20 du dossier :
+          <ul class="calls">
+            <li>Direction artistique : le rang se lit comme une croissance ; chaque niveau supérieur pousse à partir d'un même noyau.</li>
+            <li>Règles de conception : la structure séparée du style, et un fichier de principes écrit pour chaque build.</li>
+            <li>Abandon de la première version, tout en VEX, au profit d'une reconstruction selon la méthode du cours.</li>
+            <li>Passage de la v3 dans UE 5.9 Preview, à partir de composants générés par le moteur.</li>
+            <li>La gamme de formes de spline prises en charge.</li>
+            <li>Chaque étape jugée sur les images rendues ; l'aspect du niveau résidentiel a été validé le 17 novembre 2026.</li>
+          </ul></dd>
+        <dt>Agents</dt>
+        <dd lang="en">Claude Code built the Houdini generator, the Unreal spline house and the reproducible capture tools. Gemini rewrote the tone of the documentation.</dd>
+        <dd lang="fr">Claude Code a construit le générateur Houdini, la maison sur spline dans Unreal et les outils de capture reproductibles. Gemini a réécrit le ton du dossier.</dd>
+        <dt><span lang="en">Third party</span><span lang="fr">Tiers</span></dt>
+        <dd lang="en">The course “Procedural Modeling in Houdini” by Antonis Fort and his starter file AF_00_HouseGenerator.hipnc. The teacher's files and course material are not distributed.</dd>
+        <dd lang="fr">Le cours « Procedural Modeling in Houdini » d'Antonis Fort et son fichier de départ AF_00_HouseGenerator.hipnc. Les fichiers et supports de l'enseignant ne sont pas diffusés.</dd>
+        <dt><span lang="en">Limits</span><span lang="fr">Limites</span></dt>
+        <dd lang="en">v3, the spline house in Unreal, covers the residential tier only; the villa and palace tiers were not carried into Unreal. Flat-colour materials; no collision; near-straight arcs are missing the gable triangle (not fixed). The demo video is a frame-stepped full rebuild played back, not a live recording.</dd>
+        <dd lang="fr">La v3, la maison sur spline dans Unreal, ne couvre que le niveau résidentiel ; les niveaux villa et palais n'ont pas été portés dans Unreal. Matériaux en couleurs unies ; pas de collision ; sur les arcs presque droits, le triangle du pignon manque (non corrigé). La vidéo de démo est une reconstruction complète image par image, relue ensuite, pas un enregistrement en direct.</dd>
       </dl>
     </div>
-    <nav class="next" aria-label="Projects"><a href="#destroyer"><span lang="en">Previous: Destroyer</span><span lang="fr">Précédent : Destroyer</span></a><a href="#npc"><span lang="en">Next: On-device AI NPC</span><span lang="fr">Projet suivant : AI NPC on-device</span></a></nav>
+    <nav class="next" aria-label="Projects"><a href="#destroyer"><span lang="en">Previous: Destroyer</span><span lang="fr">Précédent : Destroyer</span></a><a href="#npc"><span lang="en">Next: On-device AI NPC</span><span lang="fr">Projet suivant : PNJ à IA embarquée</span></a></nav>
   </div>
 </main>
 
-<!-- ================================================================ NPC -->
 <main class="view" data-view="npc" hidden>
   <div class="wrap">
     <div class="case-top">
       <a class="back" href="#work"><span lang="en">← All work</span><span lang="fr">← Tous les projets</span></a>
-      <p class="first" lang="fr">Étude de cas détaillée en anglais.</p>
-      <h1 class="case-title">On-device AI NPC</h1>
-      <p class="first">Personal project. Prototype.</p>
-      <p class="case-claim">A character that runs entirely on a local machine, with its emotion wired directly into the renderer. Listening, thinking and speaking go through NVIDIA ACE; the emotion the model picks for each reply changes how the face is shaded.</p>
+      <h1 class="case-title"><span lang="en">On-device AI NPC</span><span lang="fr">PNJ à IA embarquée</span></h1>
+      <p class="case-claim" lang="en">A character that runs entirely on a local machine, with its emotion wired directly into the renderer. Listening, thinking and speaking go through NVIDIA ACE; the emotion the model picks for each reply changes how the face is shaded.</p>
+      <p class="case-claim" lang="fr">Un personnage qui tourne entièrement en local, et dont l'émotion est branchée directement sur le rendu. L'écoute, la réflexion et la parole passent par NVIDIA ACE ; l'émotion que le modèle choisit pour chaque réponse change la façon dont le visage est ombré.</p>
       <dl class="facts">
-        <div><dt>Role</dt><dd>Solo. I engineered the loop and designed the two rendering controls, emotion and drama</dd></div>
-        <div><dt>Tools</dt><dd>Unreal Engine 5.8; NVIDIA ACE (language model, TTS, ASR); MetaHuman via Live Link; Substrate Toon; ONNX / NNE</dd></div>
-        <div><dt>Built with</dt><dd>Agents driving the editor through MCP, and AgentTerminal, my plugin that embeds a real terminal in the Unreal Editor</dd></div>
-        <div><dt>Status</dt><dd>Prototype</dd></div>
+        <div><dt><span lang="en">Context</span><span lang="fr">Contexte</span></dt><dd><span lang="en">Personal project, solo, summer 2026. Prototype.</span><span lang="fr">Projet personnel, en solo, été 2026. Prototype.</span></dd></div>
+        <div><dt><span lang="en">Tools</span><span lang="fr">Outils</span></dt><dd><span lang="en">Unreal Engine 5.8; NVIDIA ACE (language model, TTS, ASR); MetaHuman via Live Link; Substrate Toon; ONNX / NNE</span><span lang="fr">Unreal Engine 5.8 ; NVIDIA ACE (modèle de langage, TTS, ASR) ; MetaHuman via Live Link ; Substrate Toon ; ONNX / NNE</span></dd></div>
+        <div><dt><span lang="en">Built with</span><span lang="fr">Construit avec</span></dt><dd><span lang="en">Agents driving the editor through MCP, and AgentTerminal, my plugin that embeds a real terminal in the Unreal Editor</span><span lang="fr">Des agents qui pilotent l'éditeur via MCP, et AgentTerminal, mon plugin qui intègre un vrai terminal dans l'éditeur Unreal</span></dd></div>
+        <div><dt><span lang="en">Role</span><span lang="fr">Rôle</span></dt><dd><span lang="en">The two rendering controls, emotion and drama, designed by me; built by AI agents</span><span lang="fr">Les deux commandes de rendu, émotion et drama, conçues par moi ; construit par des agents IA</span></dd></div>
       </dl>
     </div>
     <div class="plate" style="margin-top: 28px">
       <img src="media/n-hero.jpg" srcset="media/n-hero-1280.jpg 1280w, media/n-hero.jpg 2560w" sizes="(min-width: 1600px) 1560px, 96vw" alt="The character in three-quarter view on a slate studio backdrop: MetaHuman hair strands, brown irises with highlights, toon shadows on the cheek and neck." loading="eager">
-      <div class="band"><span><b>RUNS</b>entirely on-device</span><span><b>EMOTION</b>picks the face-shadow shape</span><span><b>DRAMA</b>sets how hard it is drawn</span></div>
+      <div class="band"><span lang="en"><b>RUNS</b>entirely on-device</span><span lang="en"><b>EMOTION</b>picks the face-shadow shape</span><span lang="en"><b>DRAMA</b>sets how hard it is drawn</span><span lang="fr"><b>EXÉCUTION</b>entièrement en local</span><span lang="fr"><b>ÉMOTION</b>choisit la forme des ombres</span><span lang="fr"><b>DRAMA</b>règle la dureté du trait</span></div>
+    </div>
+
+    <div class="film">
+      <video controls preload="metadata" playsinline poster="media/n-exchange.jpg" src="media/npc-exchange.mp4"></video>
+      <p class="cap" lang="en">One real exchange, run locally, with its own sound. The model picks <i>happy</i> for its reply; the face-shadow plate switches, then the reply is spoken. Native 1080p30, 6 s, cut from a longer capture.</p>
+      <p class="cap" lang="fr">Un vrai échange, exécuté en local, avec son propre son. Le modèle choisit <i>happy</i> pour sa réponse ; la plaque d'ombre du visage change, puis la réponse est dite. 1080p30 natif, 6 s, extrait d'une capture plus longue.</p>
     </div>
 
     <div class="block">
-      <h2>Emotion picks the shadow shape</h2>
+      <h2><span lang="en">Emotion picks the shadow shape</span><span lang="fr">L'émotion choisit la forme de l'ombre</span></h2>
       <div class="series face tight">
         <figure><img src="media/n-face-calm.jpg" alt="Calm: a narrow shadow along the nose and under the jaw." loading="lazy"><figcaption>calm</figcaption></figure>
         <figure><img src="media/n-face-happy.jpg" alt="Happy: the shadow climbs over the cheek and around the eye." loading="lazy"><figcaption>happy</figcaption></figure>
         <figure><img src="media/n-face-sad.jpg" alt="Sad: a broad shadow down the side of the face and across the neck." loading="lazy"><figcaption>sad</figcaption></figure>
         <figure><img src="media/n-face-angry.jpg" alt="Angry: harder, blockier shadow shapes across the face." loading="lazy"><figcaption>angry</figcaption></figure>
       </div>
-      <p class="cap">Same camera, same key light, same character, same neutral expression. Each emotion swaps the face-shadow plate in Substrate Toon, a signed-distance texture: calm uses the neutral plate; happy, sad and angry each have their own. The full-screen emotion grade is switched off so the face can be read. With a single key light the shape shows only on the shadow side of the face, and the happy plate does not read as happy on screen: its thin, symmetric cues land on the lit side or wash out, so the cheek reads as a blotch.</p>
-    </div>
-
-    <div class="film">
-      <video controls preload="metadata" playsinline poster="media/n-dialogue.jpg" src="media/npc-dialogue.mp4"></video>
-      <p class="cap">One real exchange, run locally, 31.5 s, native 1080p30, with sound. The model chose <i>happy</i>. Ink lines switch on at about 16 s and off at 23 s. The spoken reply is 2.86 s long; the rest is a fixed-camera comparison.</p>
+      <p class="cap" lang="en">Same camera, key light, character and neutral expression, with the full-screen emotion grade switched off so the face can be read. Each emotion swaps the face-shadow plate in Substrate Toon, a signed-distance texture: calm uses the neutral plate; happy, sad and angry each have their own.</p>
+      <p class="cap" lang="fr">Même caméra, même lumière principale, même personnage, même expression neutre, et l'étalonnage plein écran de l'émotion coupé pour que le visage reste lisible. Chaque émotion remplace la plaque d'ombre du visage dans Substrate Toon, une texture de distance signée : calm utilise la plaque neutre ; happy, sad et angry ont chacune la leur.</p>
+      <div class="finding">
+        <h3><span lang="en">What the test showed</span><span lang="fr">Ce que le test a montré</span></h3>
+        <p lang="en">This face shading lives on the contrast of a single key light. With one key, the shape shows only on the shadow side of the face, and the happy plate fails its own test of reading as happy without a label: its thin, symmetric cues land on the lit side or wash out, and the cheek reads as a blotch. A fill light was tried and made it worse: the four plates became indistinguishable from each other.</p>
+        <p lang="fr">Cet ombrage du visage repose sur le contraste d'une seule lumière principale. Avec une seule lumière, la forme n'apparaît que du côté ombré, et la plaque happy échoue à son propre test, être reconnue comme joyeuse sans légende : ses indices fins et symétriques tombent côté éclairé ou s'effacent, et la joue se lit comme une tache. Une lumière d'appoint a été essayée et a aggravé les choses : les quatre plaques sont devenues impossibles à distinguer.</p>
+      </div>
     </div>
 
     <div class="block">
@@ -970,61 +1048,90 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
         <figure><img src="media/n-drama-mid.jpg" alt="Medium drama: larger shadow shapes." loading="lazy"><figcaption>drama · mid</figcaption></figure>
         <figure><img src="media/n-drama-high.jpg" alt="High drama: hard-edged colour blocks on the nose, cheek and mouth." loading="lazy"><figcaption>drama · high</figcaption></figure>
       </div>
-      <p class="cap">Drama is the second control, a single value from 0 to 1 that sets how hard the shadow is drawn: hatching strength, where the shadow edge falls, and ink-line weight. One emotion, three settings. In automatic mode the emotion also adds to it. The film above turns the ink lines on and off.</p>
+      <p class="cap" lang="en">Drama is the second control: one value from 0 to 1 that sets how hard the face is drawn. It moves two things, where the shadow edge falls and how heavy the ink lines are. One emotion, three settings. In automatic mode the emotion also adds to it.</p>
+      <p class="cap" lang="fr">Drama est la seconde commande : une valeur de 0 à 1 qui règle la dureté du trait. Elle déplace deux choses, la limite de l'ombre et le poids des lignes d'encre. Une émotion, trois réglages. En mode automatique, l'émotion s'y ajoute.</p>
     </div>
 
     <div class="block">
       <h2>Pipeline</h2>
-      <div class="diagram has-list">
+      <div class="diagram pipe has-list">
         <div class="scroll-x">
           <svg viewBox="0 0 1600 620" role="img" aria-label="On one machine: NVIDIA ACE listens, thinks and speaks; the MetaHuman face is driven via Live Link; the renderer (Substrate Toon) takes two controls I designed, emotion and drama, which decide the image.">
-                <path class="d-path" d="M0 430 L1600 430"/>
-                <text class="d-s" x="70" y="490">voice in</text>
-                <text class="d-s" x="1530" y="490" text-anchor="end">image out</text>
-                <path class="d-l" d="M960 150 L960 270 M1180 150 L1180 270"/>
-                <rect class="d-box" x="70" y="270" width="320" height="160" rx="2"/>
-                <text x="98" y="326">Dialogue</text><text class="d-s" x="98" y="366">NVIDIA ACE</text><text class="d-s" x="98" y="392">ASR · LLM · TTS</text>
-                <rect class="d-box" x="470" y="270" width="320" height="160" rx="2"/>
-                <text x="498" y="326">Face</text><text class="d-s" x="498" y="366">MetaHuman</text><text class="d-s" x="498" y="392">via Live Link</text>
-                <rect class="d-box" x="870" y="270" width="400" height="160" rx="2"/>
-                <text x="898" y="326">Rendering</text><text class="d-s" x="898" y="366">Substrate Toon</text>
-                <rect class="d-me" x="870" y="70" width="180" height="80" rx="2"/><text class="d-me-t" x="896" y="120">Emotion</text>
-                <rect class="d-me" x="1090" y="70" width="180" height="80" rx="2"/><text class="d-me-t" x="1116" y="120">Drama</text>
-                <text class="d-s" x="1300" y="104">the two rendering</text><text class="d-s" x="1300" y="130">controls I designed</text>
-                <circle class="d-pt" cx="390" cy="430" r="7"/><circle class="d-pt" cx="790" cy="430" r="7"/><circle class="d-pt" cx="1270" cy="430" r="7"/>
-                            </svg>
+            <path class="d-path" d="M0 430 L1600 430"/>
+            <path class="d-l" d="M960 150 L960 270 M1180 150 L1180 270"/>
+            <rect class="d-box" x="70" y="270" width="320" height="160" rx="2"/>
+            <rect class="d-box" x="470" y="270" width="320" height="160" rx="2"/>
+            <rect class="d-box" x="870" y="270" width="400" height="160" rx="2"/>
+            <rect class="d-me" x="870" y="70" width="180" height="80" rx="2"/>
+            <rect class="d-me" x="1090" y="70" width="180" height="80" rx="2"/>
+            <circle class="d-pt" cx="390" cy="430" r="7"/><circle class="d-pt" cx="790" cy="430" r="7"/><circle class="d-pt" cx="1270" cy="430" r="7"/>
+            <g lang="en">
+              <text class="d-s" x="70" y="490">voice in</text>
+              <text class="d-s" x="1530" y="490" text-anchor="end">image out</text>
+              <text x="98" y="326">Dialogue</text><text class="d-s" x="98" y="366">NVIDIA ACE</text><text class="d-s" x="98" y="392">ASR · LLM · TTS</text>
+              <text x="498" y="326">Face</text><text class="d-s" x="498" y="366">MetaHuman</text><text class="d-s" x="498" y="392">via Live Link</text>
+              <text x="898" y="326">Rendering</text><text class="d-s" x="898" y="366">Substrate Toon</text>
+              <text class="d-me-t" x="896" y="120">Emotion</text><text class="d-me-t" x="1116" y="120">Drama</text>
+              <text class="d-s" x="1300" y="104">the two rendering</text><text class="d-s" x="1300" y="130">controls I designed</text>
+            </g>
+            <g lang="fr">
+              <text class="d-s" x="70" y="490">voix en entrée</text>
+              <text class="d-s" x="1530" y="490" text-anchor="end">image en sortie</text>
+              <text x="98" y="326">Dialogue</text><text class="d-s" x="98" y="366">NVIDIA ACE</text><text class="d-s" x="98" y="392">ASR · LLM · TTS</text>
+              <text x="498" y="326">Visage</text><text class="d-s" x="498" y="366">MetaHuman</text><text class="d-s" x="498" y="392">via Live Link</text>
+              <text x="898" y="326">Rendu</text><text class="d-s" x="898" y="366">Substrate Toon</text>
+              <text class="d-me-t" x="896" y="120">Émotion</text><text class="d-me-t" x="1116" y="120">Drama</text>
+              <text class="d-s" x="1300" y="104">les deux commandes</text><text class="d-s" x="1300" y="130">de rendu que j'ai conçues</text>
+            </g>
+          </svg>
         </div>
         <ol class="d-list">
-          <li>Dialogue <span>NVIDIA ACE: listen, think, speak</span></li>
-          <li>Face <span>MetaHuman via Live Link</span></li>
-          <li>Rendering <span>Substrate Toon, with two controls I designed: emotion and drama</span></li>
+          <li lang="en">Dialogue <span>NVIDIA ACE: listen, think, speak</span></li>
+          <li lang="en">Face <span>MetaHuman via Live Link</span></li>
+          <li lang="en">Rendering <span>Substrate Toon, with two controls I designed: emotion and drama</span></li>
+          <li lang="fr">Dialogue <span>NVIDIA ACE : écouter, réfléchir, parler</span></li>
+          <li lang="fr">Visage <span>MetaHuman via Live Link</span></li>
+          <li lang="fr">Rendu <span>Substrate Toon, avec deux commandes que j'ai conçues : émotion et drama</span></li>
         </ol>
       </div>
     </div>
 
     <div class="block">
-      <h2>Style network</h2>
+      <h2><span lang="en">Style network</span><span lang="fr">Réseau de stylisation</span></h2>
       <div class="figures">
-        <div><p class="fig">252</p><p>training frames: viewport captures of my own scenes, 2032×1113</p></div>
-        <div><p class="fig">~0.82 M</p><p>parameters in the encoder–decoder</p></div>
-        <div><p class="fig">12,000</p><p>training steps</p></div>
+        <div><p class="fig">252</p><p><span lang="en">training frames: viewport captures of my own scenes, 2032×1113</span><span lang="fr">images d'entraînement : captures de viewport de mes propres scènes, 2032×1113</span></p></div>
+        <div><p class="fig">~0.82 M</p><p><span lang="en">parameters in the encoder–decoder</span><span lang="fr">paramètres dans l'encodeur-décodeur</span></p></div>
+        <div><p class="fig">12,000</p><p><span lang="en">training steps</span><span lang="fr">pas d'entraînement</span></p></div>
       </div>
     </div>
 
     <div class="block">
-      <h2>Credits</h2>
+      <h2><span lang="en">Credits</span><span lang="fr">Crédits</span></h2>
       <dl class="credit-block">
-        <dt>Me</dt><dd>I engineered the loop and made its calls:
+        <dt><span lang="en">Me</span><span lang="fr">Mon rôle</span></dt>
+        <dd lang="en">The rendering design is mine; these are the calls in the project log:
           <ul class="calls">
-            <li>Designed the two rendering controls. Emotion picks the shape of the face shadow: it swaps a signed-distance shadow plate in Substrate Toon. Drama sets how hard it is drawn: hatching, the shadow edge and ink-line weight.</li>
-            <li>Set the direction of the NVIDIA ACE integration, including starting speech recognition before the brain, so that both can share one onnxruntime.</li>
-            <li>Had the toon-profile resolution raised from 64 to 128 for sharper hatching.</li>
-            <li>Accepted each step.</li>
-            <li>The loop runs through AgentTerminal, my own plugin that embeds a real terminal in the Unreal Editor.</li>
+            <li>Designed the two rendering controls. Emotion picks the shape of the face shadow by swapping a signed-distance shadow plate in Substrate Toon; drama sets how hard the face is drawn, moving the shadow edge and the ink-line weight.</li>
+            <li>Had the design gap written down first: emotion was not reaching the face shading in any shaped way. The plate swap came after, as the answer to it. I also asked for a heavier sad.</li>
+            <li>Set the direction of the NVIDIA ACE integration, including starting speech recognition before the language model so that both can share one onnxruntime.</li>
+            <li>Ran the loop through AgentTerminal, my own plugin that embeds a real terminal in the Unreal Editor.</li>
           </ul></dd>
-        <dt>Agents</dt><dd>Drove the editor through MCP for materials, the level, cameras, screenshots and imports; training export and tool implementation. For these captures: a separate studio level and project-local eye and face materials that sample the original iris and sclera textures; vendor assets untouched.</dd>
-        <dt>Third party</dt><dd>MetaHuman (Epic Games), including its hair strands; NVIDIA ACE; ONNX / NNE and local models. The private style-reference set is not distributed.</dd>
-        <dt>Limits</dt><dd>Prototype. “On-device” does not mean that every component runs on the GPU. At high drama the nose bridge, cheeks and mouth corners turn into hard-edged colour blocks; the lips are soft in close-up; only the studio camera positions shown here have been checked. With a single key light, the emotion's shadow shape shows only on the shadow side of the face. The happy plate does not read as happy; a fill light was tried and made the four plates indistinguishable from each other.</dd>
+        <dd lang="fr">La conception du rendu est la mienne ; voici les décisions consignées dans le journal du projet :
+          <ul class="calls">
+            <li>Conception des deux commandes de rendu. L'émotion choisit la forme de l'ombre du visage en remplaçant une plaque d'ombre à distance signée dans Substrate Toon ; drama règle la dureté du trait, en déplaçant la limite de l'ombre et le poids des lignes d'encre.</li>
+            <li>Faire d'abord consigner le manque de conception : l'émotion n'atteignait l'ombrage du visage sous aucune forme. Le changement de plaque est venu ensuite, comme réponse. J'ai aussi demandé un sad plus lourd.</li>
+            <li>La direction de l'intégration NVIDIA ACE, dont le démarrage de la reconnaissance vocale avant le modèle de langage, pour que les deux partagent un même onnxruntime.</li>
+            <li>Une boucle qui passe par AgentTerminal, mon propre plugin qui intègre un vrai terminal dans l'éditeur Unreal.</li>
+          </ul></dd>
+        <dt>Agents</dt>
+        <dd lang="en">Drove the editor through MCP for materials, the level, cameras, screenshots and imports; training export and tool implementation. For these captures: a separate studio level and project-local eye and face materials that sample the original iris and sclera textures; vendor assets untouched.</dd>
+        <dd lang="fr">Ont piloté l'éditeur via MCP pour les matériaux, le niveau, les caméras, les captures et les imports ; export de l'entraînement et implémentation des outils. Pour ces captures : un niveau studio séparé et des matériaux d'yeux et de visage propres au projet, qui échantillonnent les textures d'iris et de sclère d'origine ; les assets du fournisseur ne sont pas modifiés.</dd>
+        <dt><span lang="en">Third party</span><span lang="fr">Tiers</span></dt>
+        <dd lang="en">MetaHuman (Epic Games), including its hair strands; NVIDIA ACE; ONNX / NNE and local models.</dd>
+        <dd lang="fr">MetaHuman (Epic Games), y compris ses mèches de cheveux ; NVIDIA ACE ; ONNX / NNE et modèles locaux.</dd>
+        <dt><span lang="en">Limits</span><span lang="fr">Limites</span></dt>
+        <dd lang="en">Prototype. “On-device” does not mean that every component runs on the GPU. The happy plate does not read as happy (see above). At high drama the nose bridge, cheeks and mouth corners turn into hard-edged colour blocks; the lips are soft in close-up; only the studio camera positions shown here have been checked.</dd>
+        <dd lang="fr">Prototype. « En local » ne veut pas dire que tous les composants tournent sur le GPU. La plaque happy ne se lit pas comme joyeuse (voir plus haut). À drama élevé, l'arête du nez, les joues et les coins de la bouche deviennent des aplats aux bords durs ; les lèvres sont molles en gros plan ; seuls les cadrages studio montrés ici ont été vérifiés.</dd>
       </dl>
     </div>
     <nav class="next" aria-label="Projects"><a href="#house"><span lang="en">Previous: Procedural House</span><span lang="fr">Précédent : Procedural House</span></a><a href="#more"><span lang="en">More projects</span><span lang="fr">Autres projets</span></a></nav>
@@ -1050,7 +1157,7 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
   const views = [...document.querySelectorAll('.view')];
   const caseViews = new Set(views.map(v => v.dataset.view).filter(v => v !== 'home'));
 
-  /* language: stored choice, else the browser's language */
+  
   const setLang = (lang) => {
     root.dataset.lang = lang;
     root.lang = lang;
@@ -1063,12 +1170,12 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
   setLang(initial);
   document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
 
-  /* views: #destroyer, #house, #npc are pages; any other hash is a place on the home page */
+  
   const show = () => {
     const id = location.hash.slice(1);
     const name = caseViews.has(id) ? id : 'home';
     views.forEach(v => v.hidden = v.dataset.view !== name);
-    if (name !== 'home') { window.scrollTo(0, 0); document.title = document.querySelector(`[data-view="${name}"] h1`).textContent + ' · GAO Haihan'; }
+    if (name !== 'home') { window.scrollTo(0, 0); const h1 = document.querySelector(`[data-view="${name}"] h1`); const t = h1.querySelector(`[lang="${root.dataset.lang}"]`) || h1; document.title = t.textContent + ' · GAO Haihan'; }
     else {
       document.title = 'GAO Haihan';
       const el = id && document.getElementById(id);
@@ -1079,13 +1186,13 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
   window.addEventListener('hashchange', show);
   show();
 
-  /* hero loop: only plays when motion is welcome */
+  
   const loop = document.getElementById('hero-loop');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   const syncLoop = () => { if (still.matches) loop.pause(); else loop.play().catch(() => {}); };
   syncLoop(); still.addEventListener('change', syncLoop);
 
-  /* silent project loops: play only while on screen, never when reduced motion is asked for */
+  
   const autoloops = [...document.querySelectorAll('video[data-autoloop]')];
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => entries.forEach(en => {
@@ -1095,14 +1202,14 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
     autoloops.forEach(v => io.observe(v));
   }
 
-  /* reel */
+  
   const dlg = document.getElementById('reel'), rv = document.getElementById('reel-video');
   document.getElementById('open-reel').addEventListener('click', () => { dlg.showModal(); rv.play().catch(() => {}); });
   const closeReel = () => { rv.pause(); dlg.close(); };
   document.getElementById('close-reel').addEventListener('click', closeReel);
   dlg.addEventListener('close', () => rv.pause());
 
-  /* copy e-mail */
+  
   const copyBtn = document.getElementById('copy-mail');
   copyBtn.addEventListener('click', () => {
     const addr = 'gao_haihan_leo@outlook.com';
@@ -1113,7 +1220,7 @@ dialog.reel button { font: 600 13px var(--sans); background: none; color: #eee; 
     });
   });
 
-  /* the live renderer is not part of the preview build */
+  
   if (root.dataset.build === 'preview') document.querySelectorAll('[data-live]').forEach(el => el.hidden = true);
 })();
 </script>
